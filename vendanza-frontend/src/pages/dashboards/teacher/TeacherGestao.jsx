@@ -8,11 +8,12 @@ import {
 } from '../../../api/teacher';
 import LoadingOverlay from '../../../components/ui/LoadingOverlay';
 import { useNotification } from '../../../context/NotificationContext';
+import { displayLabel } from '../../../utils/displayLabels';
 
 function studentName(aula) {
-  if (!aula.encEducacao) return 'A definir';
+  if (!aula.encEducacao) return 'To be determined';
   const enc = aula.encEducacao;
-  return `${enc.nomeAluno || enc.nomeEncEducacao || ''} ${enc.apelidoAluno || enc.apelidoEncEducacao || ''}`.trim() || 'A definir';
+  return `${enc.nomeAluno || enc.nomeEncEducacao || ''} ${enc.apelidoAluno || enc.apelidoEncEducacao || ''}`.trim() || 'To be determined';
 }
 
 export default function TeacherGestao() {
@@ -49,7 +50,7 @@ export default function TeacherGestao() {
   const handleUpdate = async (id, novoEstado) => {
     const ok = await confirm({
       title: 'Confirm change',
-      message: `Are you sure you want to mark this lesson as "${novoEstado}"?`,
+      message: `Are you sure you want to mark this lesson as "${displayLabel(novoEstado)}"?`,
     });
     if (!ok) return;
 
@@ -58,7 +59,7 @@ export default function TeacherGestao() {
       await updatePrivateLessonState(id, novoEstado);
       await notify({
         title: 'Success',
-        message: `Lesson updated to ${novoEstado}!`,
+        message: `Lesson updated to ${displayLabel(novoEstado)}!`,
         variant: 'success',
       });
       await load();
@@ -121,7 +122,7 @@ export default function TeacherGestao() {
               {pedidos.map((aula) => (
                 <tr key={aula.idAulaPrivada}>
                   <td>
-                    {aula.dia || 'A definir'}
+                    {aula.dia || 'To be determined'}
                     <br />
                     <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
                       {aula.horaInicio || '--:--'}

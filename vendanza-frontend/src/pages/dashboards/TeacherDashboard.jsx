@@ -8,11 +8,11 @@ import TeacherHome from './teacher/TeacherHome';
 import TeacherSchedule from './teacher/TeacherSchedule';
 
 const NAV = [
-  { path: '', label: 'Início', end: true },
-  { path: 'horario', label: 'Mapa de Aulas' },
-  { path: 'gestao', label: 'Gestão' },
-  { path: 'historico', label: 'Histórico' },
-  { path: 'inventario', label: 'Inventário' },
+  { path: '', label: 'Home', end: true },
+  { path: 'horario', label: 'Class Schedule' },
+  { path: 'gestao', label: 'Requests' },
+  { path: 'historico', label: 'History' },
+  { path: 'inventario', label: 'Inventory' },
 ];
 
 export default function TeacherDashboard() {
@@ -21,7 +21,7 @@ export default function TeacherDashboard() {
       <Route
         element={
           <DashboardLayout
-            role="Professor"
+            role="Teacher"
             navItems={NAV}
             basePath="/professor"
             userType={USER_TYPES.TEACHER}

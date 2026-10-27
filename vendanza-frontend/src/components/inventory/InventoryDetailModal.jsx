@@ -6,6 +6,7 @@ import {
   hasInventoryImage,
   isEscolaItem,
 } from './inventoryHelpers';
+import { displayLabel } from '../../utils/displayLabels';
 
 const detailRow = { margin: '0 0 12px', color: '#475569', fontSize: '0.95rem', lineHeight: 1.5 };
 const detailLabel = { fontWeight: 700, color: '#1e293b' };
@@ -91,7 +92,7 @@ export default function InventoryDetailModal({
                 fontWeight: 'bold',
               }}
             >
-              {isEscola ? 'Escola' : 'Comunidade'}
+              {isEscola ? 'School' : 'Community'}
             </span>
             <span
               style={{
@@ -104,7 +105,7 @@ export default function InventoryDetailModal({
                 textTransform: 'uppercase',
               }}
             >
-              {item.categoria || 'Outros'}
+              {displayLabel(item.categoria || 'Outros')}
             </span>
             {isMyItems && (
               <span
@@ -117,7 +118,7 @@ export default function InventoryDetailModal({
                   fontWeight: 'bold',
                 }}
               >
-                {isActive ? 'Ativo' : 'Inativo'}
+                {isActive ? 'Active' : 'Inactive'}
               </span>
             )}
           </div>
@@ -136,11 +137,11 @@ export default function InventoryDetailModal({
             </p>
             <p style={detailRow}>
               <span style={detailLabel}>Condition: </span>
-              {item.estado || 'Used'}
+              {displayLabel(item.estado || 'Usado')}
             </p>
             <p style={detailRow}>
               <span style={detailLabel}>Availability: </span>
-              {item.disponibilidade || '—'}
+              {displayLabel(item.disponibilidade)}
             </p>
             {item.telefone && item.telefone !== 'null' && (
               <p style={{ ...detailRow, marginBottom: 0 }}>
@@ -186,7 +187,7 @@ export default function InventoryDetailModal({
               }}
             >
               <span style={{ fontSize: '0.9rem', fontWeight: 'bold', color: isActive ? '#10b981' : '#94a3b8' }}>
-                {isActive ? 'Anúncio ativo no catálogo' : 'Anúncio inativo'}
+                {isActive ? 'Listing active in the catalogue' : 'Listing inactive'}
               </span>
               <label className="toggle-switch">
                 <input type="checkbox" checked={isActive} onChange={(e) => onToggle(item, e.target.checked)} />
@@ -211,7 +212,7 @@ export default function InventoryDetailModal({
                 disabled={!escolaRequestable}
                 onClick={() => escolaRequestable && handleAction(onRequest)}
               >
-                {escolaRequestable ? 'Requisitar peça' : 'Peça indisponível (em aluguer)'}
+                {escolaRequestable ? 'Request item' : 'Item unavailable (currently rented)'}
               </button>
             ) : isMe ? (
               <button

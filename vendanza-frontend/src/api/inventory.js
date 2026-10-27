@@ -50,7 +50,7 @@ export async function submitRentalRequest({ idArtefacto, idEncEducacao, dataInic
     dataInicio,
     dataFim,
     valor: valor ?? 0,
-    estado: 'Awaiting Approval',
+    estado: 'Aguardar Aprovacao',
   });
 }
 

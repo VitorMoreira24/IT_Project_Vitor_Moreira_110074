@@ -10,6 +10,7 @@ import {
   RENTAL_STATES,
 } from '../../utils/rentalHelpers';
 import { formatInventoryPrice, hasInventoryImage } from './inventoryHelpers';
+import { displayLabel } from '../../utils/displayLabels';
 
 export default function GuardianRentedPanel({ userId, visible }) {
   const [loading, setLoading] = useState(false);
@@ -117,7 +118,7 @@ export default function GuardianRentedPanel({ userId, visible }) {
                       }}
                     >
                       <h3 style={{ margin: 0, fontSize: '1.15rem' }}>
-                        {art?.descricao || `Artefacto #${r.idArtefacto}`}
+                        {art?.descricao || `Item #${r.idArtefacto}`}
                       </h3>
                       <span
                         style={{
@@ -134,7 +135,7 @@ export default function GuardianRentedPanel({ userId, visible }) {
                     </div>
                     {art && (
                       <p style={{ margin: '0 0 12px', color: '#64748b', fontSize: '0.9rem' }}>
-                        {art.categoria} · Size: {art.tamanho || '—'} ·{' '}
+                        {displayLabel(art.categoria)} · Size: {art.tamanho || '—'} ·{' '}
                         {formatInventoryPrice(art.precoAluguer)}
                       </p>
                     )}
@@ -168,7 +169,7 @@ export default function GuardianRentedPanel({ userId, visible }) {
                             textTransform: 'uppercase',
                           }}
                         >
-                          Início
+                          Start date
                         </strong>
                         <p style={{ margin: '4px 0 0', fontWeight: 600 }}>
                           {formatRentalDate(r.dataInicio)}

@@ -4,7 +4,7 @@ const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December'
 ];
-const DAY_NAMES = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
+const DAY_NAMES = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
 export default function MiniCalendar({ eventDays = [] }) {
   const today = new Date();

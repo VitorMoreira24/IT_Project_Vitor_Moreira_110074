@@ -4,8 +4,9 @@ import { getUserId } from '../../../api/auth';
 import { fetchPrivateLessons, updatePrivateLessonState } from '../../../api/schedule';
 import LoadingOverlay from '../../../components/ui/LoadingOverlay';
 import { useNotification } from '../../../context/NotificationContext';
+import { displayLabel } from '../../../utils/displayLabels';
 
-const FORMAT_NAMES = { 1: 'Particular', 2: 'Dueto', 3: 'Trio', 4: 'Ensemble' };
+const FORMAT_NAMES = { 1: 'Private', 2: 'Duet', 3: 'Trio', 4: 'Ensemble' };
 
 function statusClass(estado) {
   if (estado === 'Concluida' || estado === 'Concluída' || estado === 'Realizada') return 'status-realized';
@@ -107,7 +108,7 @@ export default function GuardianPrivateLessons() {
   const handleUpdate = async (id, estado) => {
     const ok = await confirm({
       title: 'Confirm',
-      message: `Confirm that the lesson was ${estado}? (This action sends the record for invoicing)`,
+      message: `Confirm that the lesson was ${displayLabel(estado)}? (This action sends the record for invoicing)`,
     });
     if (!ok) return;
 
@@ -168,9 +169,9 @@ export default function GuardianPrivateLessons() {
               {aulas.map((aula) => {
                 const teacherName = aula.docente
                   ? `${aula.docente.nome} ${aula.docente.apelido}`
-                  : 'A definir';
-                const studioId = aula.estudio?.idEstudio ?? aula.idEstudio ?? 'A definir';
-                const studioName = studioId !== 'A definir' ? `Estúdio ${studioId}` : 'A definir';
+                  : 'To be determined';
+                const studioId = aula.estudio?.idEstudio ?? aula.idEstudio ?? null;
+                const studioName = studioId != null ? `Studio ${studioId}` : 'To be determined';
                 return (
                   <tr key={aula.idAulaPrivada}>
                     <td>{aula.dia}</td>
@@ -181,7 +182,7 @@ export default function GuardianPrivateLessons() {
                     <td>{FORMAT_NAMES[aula.cod_tipoaula] || 'Privada'}</td>
                     <td>{studioName}</td>
                     <td>
-                      <span className={`status-badge ${statusClass(aula.estado)}`}>{aula.estado}</span>
+                      <span className={`status-badge ${statusClass(aula.estado)}`}>{displayLabel(aula.estado)}</span>
                     </td>
                     <td>
                       <ActionCell

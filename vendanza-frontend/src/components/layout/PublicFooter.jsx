@@ -44,7 +44,7 @@ export default function PublicFooter() {
             </h3>
             <ul className="footer-list">
               <li>
-                <a href="#">Plataform Ent'Art</a>
+                <a href="#">Ent'Art Platform</a>
               </li>
               <li>
                 <a href="#">Motus Dance Project</a>
@@ -74,7 +74,7 @@ export default function PublicFooter() {
             <p>
               Rua Dr. Manuel de Oliveira Machado,
               <br />
-              nº21 e 23, R/ Chão,
+              No. 21 and 23, Ground Floor,
               <br />
               4700-054 Braga
             </p>
@@ -83,7 +83,7 @@ export default function PublicFooter() {
             <p>
               (+351) 964 693 247
               <br />
-              <span className="phone-call-desc">(National Mobile Network Call PT)</span>
+              <span className="phone-call-desc">(Call to the national mobile network)</span>
             </p>
           </div>
           <div className="contact-item">

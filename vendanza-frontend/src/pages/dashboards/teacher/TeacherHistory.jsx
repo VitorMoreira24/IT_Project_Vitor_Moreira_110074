@@ -4,14 +4,15 @@ import { getUserId } from '../../../api/auth';
 import { fetchSchedules } from '../../../api/schedule';
 import { fetchTeacherPrivateLessons, verifyPastLessons } from '../../../api/teacher';
 import LoadingOverlay from '../../../components/ui/LoadingOverlay';
+import { displayLabel } from '../../../utils/displayLabels';
 
 function privateStatusBadge(aula) {
   const { estado } = aula;
   if (['Realizada', 'Concluída', 'Concluida'].includes(estado)) {
-    return <span className="status-badge status-completed">{estado}</span>;
+    return <span className="status-badge status-completed">{displayLabel(estado)}</span>;
   }
   if (['Rejeitada', 'Cancelada'].includes(estado)) {
-    return <span className="status-badge status-cancelled">{estado}</span>;
+    return <span className="status-badge status-cancelled">{displayLabel(estado)}</span>;
   }
   if (estado === 'Aguardar Direcao') {
     return (
@@ -21,7 +22,7 @@ function privateStatusBadge(aula) {
     );
   }
   if (estado === 'Falta') {
-    return <span className="status-badge status-absent">Lack</span>;
+    return <span className="status-badge status-absent">Absent</span>;
   }
   if (estado === 'Agendada') {
     return <span className="status-badge status-scheduled">Scheduled</span>;

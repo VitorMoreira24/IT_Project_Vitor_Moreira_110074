@@ -230,9 +230,9 @@ export default function GuardianCoaching() {
                 </div>
                 {modalityId && (
                   <div className="form-group">
-                    <label>Professor</label>
+                    <label>Teacher</label>
                     <select value={teacherId} onChange={(e) => setTeacherId(e.target.value)} required>
-                      <option value="">Select a Professor...</option>
+                      <option value="">Select a teacher...</option>
                       {teachers.map((t) => (
                         <option key={t.id} value={t.id}>
                           {t.name}
@@ -301,7 +301,7 @@ export default function GuardianCoaching() {
                 <div className="value">{pricing.total.toFixed(2)} EUR</div>
               </div>
               <button type="submit" className="btn-primary" style={{ width: '100%', marginTop: '1.5rem' }} disabled={submitting}>
-                {submitting ? 'A enviar…' : 'Confirmar Requisição'}
+                {submitting ? 'Sending…' : 'Confirm Request'}
               </button>
             </div>
           </div>

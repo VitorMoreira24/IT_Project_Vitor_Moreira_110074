@@ -4,6 +4,7 @@ import {
   hasInventoryImage,
   isEscolaItem,
 } from './inventoryHelpers';
+import { displayLabel } from '../../utils/displayLabels';
 
 const clickableStyle = {
   cursor: 'pointer',
@@ -22,7 +23,7 @@ export default function InventoryCard({
   onViewDetails,
   rentedArtefactoIds,
 }) {
-  const isActive = item.disponibilidade === 'Available';
+  const isActive = item.disponibilidade === 'Disponível';
   const isEscola = isEscolaItem(item);
   const escolaRequestable = canRequestEscolaItem(item, rentedArtefactoIds);
   const isMe = item.idEncEducacao === myId || item.idDocente === myId || item.idDirecao === myId;
@@ -56,7 +57,7 @@ export default function InventoryCard({
         onClick={openDetails}
         onKeyDown={(e) => e.key === 'Enter' && openDetails()}
         style={clickableStyle}
-        title="Ver detalhes da peça"
+        title="View item details"
       >
         {hasInventoryImage(item) ? (
           <img src={item.imagem} alt={item.descricao} style={{ width: '100%', height: 200, objectFit: 'cover' }} />
@@ -91,7 +92,7 @@ export default function InventoryCard({
           pointerEvents: 'none',
         }}
       >
-        {isEscola ? 'Escola' : 'Comunidade'}
+        {isEscola ? 'School' : 'Community'}
       </span>
       <div
         role="button"
@@ -99,13 +100,13 @@ export default function InventoryCard({
         onClick={openDetails}
         onKeyDown={(e) => e.key === 'Enter' && openDetails()}
         style={{ padding: 20, flex: 1, display: 'flex', flexDirection: 'column', ...clickableStyle }}
-        title="Ver detalhes da peça"
+        title="View item details"
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
           <span style={{ fontSize: '0.7rem', fontWeight: 800, color: 'var(--primary)', textTransform: 'uppercase' }}>
-            {item.categoria || 'Outros'}
+            {displayLabel(item.categoria || 'Outros')}
           </span>
-          <span style={{ fontSize: '0.7rem', color: '#94a3b8' }}>{item.estado || 'Usado'}</span>
+          <span style={{ fontSize: '0.7rem', color: '#94a3b8' }}>{displayLabel(item.estado || 'Usado')}</span>
         </div>
         <div style={{ height: '3.2rem', overflow: 'hidden' }}>
           <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--secondary)' }}>{item.descricao}</h3>
@@ -147,7 +148,7 @@ export default function InventoryCard({
               }}
             >
               <span style={{ fontSize: '0.8rem', fontWeight: 'bold', color: isActive ? '#10b981' : '#94a3b8' }}>
-                {isActive ? 'Ativo' : 'Inativo'}
+                {isActive ? 'Active' : 'Inactive'}
               </span>
               <label className="toggle-switch">
                 <input type="checkbox" checked={isActive} onChange={(e) => onToggle(item, e.target.checked)} />
@@ -171,7 +172,7 @@ export default function InventoryCard({
                 disabled={!escolaRequestable}
                 onClick={() => escolaRequestable && onRequest(item)}
               >
-                {escolaRequestable ? 'Requisitar' : 'Indisponível'}
+                {escolaRequestable ? 'Request' : 'Unavailable'}
               </button>
             ) : isMe ? (
               <button

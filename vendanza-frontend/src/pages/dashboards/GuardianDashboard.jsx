@@ -8,11 +8,11 @@ import GuardianPrivateLessons from './guardian/GuardianPrivateLessons';
 import GuardianSchedule from './guardian/GuardianSchedule';
 
 const NAV = [
-  { path: '', label: 'Início', end: true },
+  { path: '', label: 'Home', end: true },
   { path: 'coaching', label: 'Coaching' },
-  { path: 'horario', label: 'Mapa de Aulas' },
-  { path: 'aulas-privadas', label: 'Histórico' },
-  { path: 'inventario', label: 'Inventário' },
+  { path: 'horario', label: 'Class Schedule' },
+  { path: 'aulas-privadas', label: 'History' },
+  { path: 'inventario', label: 'Inventory' },
 ];
 
 export default function GuardianDashboard() {

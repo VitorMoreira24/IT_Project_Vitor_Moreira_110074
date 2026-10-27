@@ -1,9 +1,9 @@
 export const MAP_CONFIGS_BASE = [
   { id: 'all', title: 'General Map', sub: 'All modalities' },
   { id: 'ballet', title: 'Ballet Map', sub: 'RAD / Vaganova' },
-  { id: 'contemporaneo', title: 'Contemporâneo Map', sub: 'DC / Modern Jazz' },
+  { id: 'contemporaneo', title: 'Contemporary Map', sub: 'DC / Modern Jazz' },
   { id: 'acrodance', title: 'Acrodance Map', sub: 'Gymnastics and Dance' },
-  { id: 'urbanas', title: 'Urbanas Map', sub: 'Hip Hop / Commercial' },
+  { id: 'urbanas', title: 'Urban Dance Map', sub: 'Hip Hop / Commercial' },
   { id: 'jazz', title: 'Jazz Map', sub: 'Jazz Dance / Musical' },
   { id: 'intensivo', title: 'Intensive Program', sub: 'Competition and Pre-Professional Classes' },
   { id: 'adultos', title: 'Adults Map', sub: 'Classes for those over 18' },
@@ -103,7 +103,7 @@ export const CLOSED_MORNING_BLOCKS = [1, 2, 3, 4, 5].map((day) => ({
   modality: 'none',
   rowStart: 3,
   rowSpan: 18,
-  label: 'Manhã Fechada',
+  label: 'Closed in the morning',
   isClosed: true,
 }));
 
@@ -114,10 +114,10 @@ export const TIME_ROWS = Array.from({ length: 28 }, (_, i) => {
 });
 
 export const DAY_LABELS = [
-  { num: 1, label: 'Segunda' },
-  { num: 2, label: 'Terça' },
-  { num: 3, label: 'Quarta' },
-  { num: 4, label: 'Quinta' },
-  { num: 5, label: 'Sexta' },
-  { num: 6, label: 'Sábado' },
+  { num: 1, label: 'Monday' },
+  { num: 2, label: 'Tuesday' },
+  { num: 3, label: 'Wednesday' },
+  { num: 4, label: 'Thursday' },
+  { num: 5, label: 'Friday' },
+  { num: 6, label: 'Saturday' },
 ];

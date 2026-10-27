@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { ENDPOINTS } from '../api/config';
 import { apiJson } from '../api/client';
 import { fetchTeacherPrivateLessons, verifyPastLessons } from '../api/teacher';
+import { displayLabel } from '../utils/displayLabels';
 
 const MAPA_DIAS = {
   1: ['Monday', 'Monday'],
@@ -120,28 +121,28 @@ export function useTeacherSummary() {
           .filter((h) => h.idDocente === myId)
           .forEach((h) => {
             let label = null;
-            if (verificarDiaSemana(h.diaSemana, diaJS)) label = 'Hoje';
-            else if (verificarDiaSemana(h.diaSemana, diaSemanaAmanha)) label = 'Amanhã';
+            if (verificarDiaSemana(h.diaSemana, diaJS)) label = 'Today';
+            else if (verificarDiaSemana(h.diaSemana, diaSemanaAmanha)) label = 'Tomorrow';
             if (label) {
               listaAulas.push({
-                titulo: h.modalidade ? h.modalidade.descricao : 'Aula Regular',
+                titulo: h.modalidade ? h.modalidade.descricao : 'Regular class',
                 sub: `Regular (${label} ${h.horaInicio.substring(0, 5)})`,
-                ordem: `${label === 'Hoje' ? '0_' : '1_'}${h.horaInicio}`,
+                ordem: `${label === 'Today' ? '0_' : '1_'}${h.horaInicio}`,
               });
             }
           });
 
         privadas.forEach((p) => {
           const label =
-            p.dia === hojeIso ? 'Hoje' : p.dia === amanhaIso ? 'Amanhã' : null;
+            p.dia === hojeIso ? 'Today' : p.dia === amanhaIso ? 'Tomorrow' : null;
           if (label && ['Pedido', 'Pendente', 'Agendada'].includes(p.estado)) {
             const nomeAluno = p.encEducacao
               ? p.encEducacao.nomeAluno || p.encEducacao.nomeEncEducacao
-              : 'Aluno';
+              : 'Student';
             listaAulas.push({
               titulo: `Coaching: ${nomeAluno}`,
-              sub: `${p.estado} (${label} ${p.horaInicio?.substring(0, 5) || '--:--'})`,
-              ordem: `${label === 'Hoje' ? '0_' : '1_'}${p.horaInicio || ''}`,
+              sub: `${displayLabel(p.estado)} (${label} ${p.horaInicio?.substring(0, 5) || '--:--'})`,
+              ordem: `${label === 'Today' ? '0_' : '1_'}${p.horaInicio || ''}`,
             });
           }
         });

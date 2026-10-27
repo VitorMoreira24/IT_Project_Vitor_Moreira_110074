@@ -87,7 +87,7 @@ export default function GuardianSchedule() {
           modality: modFiltro,
           start: h.horaInicio.substring(0, 5),
           duration: calcDurationMin(h.horaInicio, h.horaFim),
-          teacher: doc ? `${doc.nome} ${doc.apelido}` : 'A definir',
+          teacher: doc ? `${doc.nome} ${doc.apelido}` : 'To be determined',
           studio: h.idEstudio,
           title: h.modalidade?.descricao || `Modalidade ${h.idModalidade}`,
           time: formatTimeRange(h.horaInicio, h.horaFim),

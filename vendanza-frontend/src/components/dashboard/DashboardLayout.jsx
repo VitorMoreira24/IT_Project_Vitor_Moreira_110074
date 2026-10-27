@@ -40,7 +40,7 @@ export default function DashboardLayout({ role, navItems, basePath, userType }) 
       ? profile.nome
       : user?.nome
         ? `${user.nome} ${user.apelido || ''}`.trim()
-        : user?.email || 'Utilizador';
+        : user?.email || 'User';
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -66,7 +66,7 @@ export default function DashboardLayout({ role, navItems, basePath, userType }) 
     <div className="app-dashboard">
       <header>
         <div className="logo">
-          <img src="/imagens/LOGOENTARTESESCOLADEDANARBRANCO.png" alt="Logótipo Ent'Art" />
+          <img src="/imagens/LOGOENTARTESESCOLADEDANARBRANCO.png" alt="Ent'Art logo" />
         </div>
         <nav style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           {navItems.map((item) => (
@@ -90,7 +90,7 @@ export default function DashboardLayout({ role, navItems, basePath, userType }) 
           >
             <img
               src={`https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=00bcd4&color=fff&bold=true`}
-              alt="Perfil"
+              alt="Profile"
               className="profile-avatar"
             />
             <div className={`profile-menu${menuOpen ? ' show' : ''}`} id="profileMenu">

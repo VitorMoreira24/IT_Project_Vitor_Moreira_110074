@@ -45,7 +45,7 @@ export default function TeacherSchedule() {
       ? profile.nome
       : user?.nome
         ? `${user.nome} ${user.apelido || ''}`.trim()
-        : 'Professor';
+        : 'Teacher';
 
   const loadData = useCallback(async () => {
     if (!teacherId) return;
@@ -191,7 +191,7 @@ export default function TeacherSchedule() {
                     tabIndex={block.isClosed ? -1 : 0}
                   >
                     {block.isClosed ? (
-                      <span>{block.label || 'Manhã Fechada'}</span>
+                      <span>{block.label || 'Closed in the morning'}</span>
                     ) : (
                       <>
                         <span className="class-title">{block.title}</span>

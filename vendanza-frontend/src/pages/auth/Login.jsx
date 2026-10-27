@@ -60,7 +60,7 @@ export default function Login() {
       <div className="video-background">
         <iframe
           src="https://www.youtube-nocookie.com/embed/3NLfrPjZQKY?autoplay=1&mute=1&loop=1&playlist=3NLfrPjZQKY&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3"
-          title="Vídeo de fundo Ent'Artes"
+          title="Ent'Artes background video"
           frameBorder="0"
           allow="autoplay; encrypted-media"
           allowFullScreen
@@ -169,7 +169,7 @@ export default function Login() {
                   type="button"
                   className="toggle-pw-btn"
                   onClick={() => setShowPassword((v) => !v)}
-                  aria-label="Mostrar palavra-passe"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? '🙈' : '👁'}
                 </button>

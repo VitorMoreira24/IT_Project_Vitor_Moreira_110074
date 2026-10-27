@@ -11,7 +11,7 @@ export default function Home() {
             WHERE ART WINS <span className="gold">MOVEMENT</span>
           </>
         }
-        heroSubtitle="Escola de Dança de Braga"
+        heroSubtitle="Dance School in Braga"
       >
         <div className="btns">
           <button type="button" className="btn-gold">

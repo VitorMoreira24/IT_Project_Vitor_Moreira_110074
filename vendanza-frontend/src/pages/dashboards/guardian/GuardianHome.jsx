@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import MiniCalendar from '../../../components/dashboard/MiniCalendar';
 import { useGuardianProfile } from '../../../hooks/useGuardianProfile';
 import { useGuardianHomeData } from '../../../hooks/useGuardianHomeData';
+import { displayLabel } from '../../../utils/displayLabels';
 
 function statusClass(estado) {
   if (['Concluída', 'Concluida', 'Realizada', 'Paga'].includes(estado)) return 'status-sucesso';
@@ -111,11 +112,11 @@ export default function GuardianHome() {
                     const modName = aula.modalidade?.descricao || 'Coaching';
                     const profName = aula.docente
                       ? `${aula.docente.nome} ${aula.docente.apelido}`
-                      : 'A definir';
+                      : 'To be determined';
                     return (
                       <tr key={aula.idAulaPrivada}>
                         <td>
-                          <span className={statusClass(aula.estado)}>{aula.estado}</span>
+                          <span className={statusClass(aula.estado)}>{displayLabel(aula.estado)}</span>
                         </td>
                         <td>
                           <div className="user-info">
@@ -157,32 +158,32 @@ export default function GuardianHome() {
               }}
             >
               <h3 style={{ margin: 0, color: '#1e293b', fontSize: '1.1rem', fontWeight: 700 }}>
-                Próximos Eventos
+                Upcoming Events
               </h3>
               <Link
                 to="/portal/horario"
                 style={{ color: 'var(--primary)', fontSize: '0.8rem', textDecoration: 'none', fontWeight: 700 }}
               >
-                Ver Todos
+                View All
               </Link>
             </div>
-            {loading && <p style={{ color: '#64748b', fontSize: '0.85rem' }}>A carregar eventos...</p>}
+            {loading && <p style={{ color: '#64748b', fontSize: '0.85rem' }}>Loading events...</p>}
             {!loading && eventos.length === 0 && (
               <div style={{ textAlign: 'center', padding: 20 }}>
                 <p style={{ margin: 0, color: '#64748b', fontSize: '0.85rem' }}>
-                  Sem eventos futuros marcados.
+                  No upcoming events.
                 </p>
                 <Link
                   to="/portal/horario"
                   style={{ color: 'var(--primary)', fontSize: '0.85rem', fontWeight: 'bold' }}
                 >
-                  Agendar no Mapa de Aulas
+                  Schedule on the Class Map
                 </Link>
               </div>
             )}
             {eventos.map((f) => {
               const modName = f.modalidade?.descricao || 'Coaching Particular';
-              const dataLabel = f.dia === new Date().toISOString().split('T')[0] ? 'Hoje' : f.dia;
+              const dataLabel = f.dia === new Date().toISOString().split('T')[0] ? 'Today' : f.dia;
               const cores = ['#10b981', '#f59e0b', '#00bcd4', '#8b5cf6'];
               const dotColor = cores[f.idAulaPrivada % cores.length];
               return (
@@ -204,7 +205,7 @@ export default function GuardianHome() {
                   <div className="task-details">
                     <h4 style={{ margin: '0 0 5px', color: '#1e293b', fontSize: '0.95rem' }}>{modName}</h4>
                     <p style={{ margin: 0, color: '#64748b', fontSize: '0.85rem' }}>
-                      Estúdio {f.estudio?.idEstudio ?? 'A definir'} ({dataLabel} às{' '}
+                      Studio {f.estudio?.idEstudio ?? 'To be determined'} ({dataLabel} at{' '}
                       {f.horaInicio?.substring(0, 5)})
                     </p>
                   </div>

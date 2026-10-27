@@ -400,7 +400,7 @@ export default function GuardianInventory() {
 
       <Modal open={itemModal} onClose={() => setItemModal(false)} maxWidth={500}>
         <ModalCloseButton onClose={() => setItemModal(false)} />
-        <h2 style={{ marginTop: 0, color: 'var(--secondary)' }}>{editId ? 'Editar Peça' : 'Publicar Peça'}</h2>
+        <h2 style={{ marginTop: 0, color: 'var(--secondary)' }}>{editId ? 'Edit Item' : 'Publish Item'}</h2>
         <p style={{ color: '#666', fontSize: '0.9rem', marginBottom: 20 }}>
           Fill in the item details for the Marketplace.
         </p>
@@ -413,18 +413,18 @@ export default function GuardianInventory() {
             <div className="form-group" style={{ flex: 1 }}>
               <label>Category *</label>
               <select required value={form.categoria} onChange={(e) => setForm({ ...form, categoria: e.target.value })} style={{ width: '100%', padding: 10 }}>
-                <option>Costume</option>
-                <option>Accessory</option>
-                <option>Set Design</option>
+                <option value="Figurino">Costume</option>
+                <option value="Acessório">Accessory</option>
+                <option value="Cenário">Set</option>
               </select>
             </div>
             <div className="form-group" style={{ flex: 1 }}>
               <label>Condition *</label>
               <select required value={form.estado} onChange={(e) => setForm({ ...form, estado: e.target.value })} style={{ width: '100%', padding: 10 }}>
-                <option>New</option>
-                <option>Like New</option>
-                <option>Good Condition</option>
-                <option>Used</option>
+                <option value="Novo">New</option>
+                <option value="Como Novo">Like new</option>
+                <option value="Bom Estado">Good condition</option>
+                <option value="Usado">Used</option>
               </select>
             </div>
           </div>
@@ -443,7 +443,7 @@ export default function GuardianInventory() {
             <input type="text" maxLength={9} required value={form.telefone} onChange={(e) => setForm({ ...form, telefone: e.target.value.replace(/\D/g, '') })} style={{ width: '100%', padding: 10 }} />
           </div>
           <div className="form-group" style={{ marginBottom: 20 }}>
-            <label>Foto {editId ? '' : '*'}</label>
+            <label>Photo {editId ? '' : '*'}</label>
             <input type="file" accept="image/*" required={!editId} onChange={(e) => setForm({ ...form, imagemFile: e.target.files?.[0] || null })} />
           </div>
           <div style={{ display: 'flex', gap: 10 }}>

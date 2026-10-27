@@ -8,7 +8,7 @@ export default function ScheduleMapSelect({ options, value, onChange }) {
     <div className="schedule-map-filter">
       <div className="schedule-map-filter__header">
         <div>
-          <h2 className="schedule-map-filter__title">{selected?.title || 'Mapa de Aulas'}</h2>
+          <h2 className="schedule-map-filter__title">{selected?.title || 'Class Schedule'}</h2>
           {selected?.sub && <p className="schedule-map-filter__subtitle">{selected.sub}</p>}
         </div>
       </div>

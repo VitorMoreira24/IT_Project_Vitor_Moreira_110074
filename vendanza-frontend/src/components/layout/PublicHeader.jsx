@@ -77,7 +77,7 @@ export default function PublicHeader({ hero = false, heroTitle, heroSubtitle, ch
           <div className="nav-wrapper">
             <div className="logo">
               <Link to="/">
-                <img src="/imagens/LOGOENTARTESESCOLADEDANARBRANCO.png" alt="Ent'Artes Escola de Dança" />
+                <img src="/imagens/LOGOENTARTESESCOLADEDANARBRANCO.png" alt="Ent'Artes Dance School" />
               </Link>
             </div>
             <ul className="nav-menu">

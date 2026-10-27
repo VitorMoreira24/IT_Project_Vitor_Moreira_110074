@@ -19,7 +19,7 @@ export function isVisibleInGeneralCatalog(item, rentedArtefactoIds = null) {
   if (isEscolaItem(item)) {
     return !isEscolaRented(item, rentedArtefactoIds);
   }
-  return item.disponibilidade === 'Available';
+  return item.disponibilidade === 'Disponível';
 }
 
 export function canRequestEscolaItem(item, rentedArtefactoIds = null) {

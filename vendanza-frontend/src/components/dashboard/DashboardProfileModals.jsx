@@ -136,11 +136,11 @@ export default function DashboardProfileModals({ userType, displayName, openModa
               <p style={{ margin: 0, color: '#64748b', fontSize: '0.8rem' }}>Age: 12 years | Student ID: 4021</p>
             </div>
           </div>
-          <button type="button" className="btn-primary" style={{ background: 'transparent', color: 'var(--primary)', border: '1px solid var(--primary)', padding: '5px 10px', fontSize: '0.8rem' }} onClick={() => notify({ title: 'Em breve', message: 'Editar aluno em breve', variant: 'info' })}>
+          <button type="button" className="btn-primary" style={{ background: 'transparent', color: 'var(--primary)', border: '1px solid var(--primary)', padding: '5px 10px', fontSize: '0.8rem' }} onClick={() => notify({ title: 'Coming soon', message: 'Student editing will be available soon.', variant: 'info' })}>
             Edit
           </button>
         </div>
-        <button type="button" className="btn-primary" style={{ width: '100%', background: 'white', color: 'var(--primary)', border: '2px dashed var(--primary)' }} onClick={() => notify({ title: 'Em breve', message: 'Formulário de inscrição em breve', variant: 'info' })}>
+        <button type="button" className="btn-primary" style={{ width: '100%', background: 'white', color: 'var(--primary)', border: '2px dashed var(--primary)' }} onClick={() => notify({ title: 'Coming soon', message: 'The enrollment form will be available soon.', variant: 'info' })}>
           + Add New Learner
         </button>
       </Modal>
@@ -148,7 +148,7 @@ export default function DashboardProfileModals({ userType, displayName, openModa
       <Modal open={openModal === 'billing'} onClose={onCloseModal} maxWidth={600}>
         <ModalCloseButton onClose={onCloseModal} />
         <h2 style={{ marginTop: 0, color: 'var(--secondary)' }}>
-          {isTeacher ? 'Meus Recibos e Horas' : 'Faturação e Recibos'}
+          {isTeacher ? 'My Receipts and Hours' : 'Billing and Receipts'}
         </h2>
         <p style={{ color: '#666', fontSize: '0.9rem', marginBottom: 20 }}>
           {isTeacher

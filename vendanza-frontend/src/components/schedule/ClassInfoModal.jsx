@@ -49,7 +49,7 @@ export default function ClassInfoModal({
           disabled={buttonDisabled || processing}
           onClick={onAction}
         >
-          {processing ? 'A processar...' : buttonLabel}
+          {processing ? 'Processing...' : buttonLabel}
         </button>
       )}
     </Modal>
