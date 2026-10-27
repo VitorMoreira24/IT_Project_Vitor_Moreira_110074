@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Formulário Pagamento</title>
+    <title>Payment Form</title>
     <link rel="stylesheet" href="../../assets/vendors/feather/feather.css">
     <link rel="stylesheet" href="../../assets/vendors/mdi/css/materialdesignicons.min.css">
     <link rel="stylesheet" href="../../assets/vendors/ti-icons/css/themify-icons.css">
@@ -38,8 +38,8 @@
       <div class="navbar-menu-wrapper d-flex align-items-top">
         <ul class="navbar-nav">
           <li class="nav-item fw-semibold d-none d-lg-block ms-0">
-            <h1 class="welcome-text">Bom dia, <span id="nome-saudacao" class="text-black fw-bold">...</span></h1>
-            <h3 class="welcome-sub-text">Esta é a sua visão geral de trabalho</h3>
+            <h1 class="welcome-text">Good morning, <span id="nome-saudacao" class="text-black fw-bold">...</span></h1>
+            <h3 class="welcome-sub-text">Here is your work overview</h3>
           </li>
         </ul>
         <ul class="navbar-nav ms-auto">
@@ -58,7 +58,7 @@
                   </div>
                 </a>
                 <div class="dropdown-menu dropdown-menu-right navbar-dropdown">
-                  <p id="perfil-nome-completo" class="mb-1 mt-3 fw-semibold" style="text-align: center;">Carregando...</p>
+                  <p id="perfil-nome-completo" class="mb-1 mt-3 fw-semibold" style="text-align: center;">Loading...</p>
                   <p id="perfil-email" class="fw-light text-muted mb-0" style="text-align: center;">...</p>
                   <a class="dropdown-item" onclick="executarLogoutForms()"><i class="dropdown-item-icon mdi mdi-power text-primary me-2"></i>Sign Out</a>
                 </div>
@@ -79,52 +79,52 @@
               <span class="menu-title">Dashboard</span>
             </a>
           </li>
-          <li class="nav-item nav-category">Gestão</li>
+          <li class="nav-item nav-category">Management</li>
           <li class="nav-item">
             <a class="nav-link" data-bs-toggle="collapse" href="#ui-basic" aria-expanded="false" aria-controls="ui-basic">
               <i class="menu-icon fa fa-address-card"></i>
-              <span class="menu-title">Gestão da Informação</span>
+              <span class="menu-title">Information Management</span>
               <i class="menu-arrow"></i>
             </a>
             <div class="collapse" id="ui-basic">
               <ul class="nav flex-column sub-menu">
-                <li class="nav-item"><a class="nav-link" href="../gestao/gestao_utilizadores.html">Gestão de Utilizadores</a></li>
-                <li class="nav-item"><a class="nav-link" href="../gestao/gestao_enceducacao.html">Gestão de Encarregados de Educação</a></li>
-                <li class="nav-item"><a class="nav-link" href="../gestao/gestao_professores.html">Gestão de Professores</a></li>
-                <li class="nav-item"><a class="nav-link" href="../gestao/gestao_direcao.html">Gestão de Direção</a></li>
-                <li class="nav-item"><a class="nav-link" href="../gestao/gestao_horarios.html">Gestão de Horários</a></li>
-                <li class="nav-item"><a class="nav-link" href="../gestao/gestao_aulas.html">Gestão de Aulas</a></li>
-                <li class="nav-item"><a class="nav-link" href="../gestao/gestao_estudios.html">Gestão de Estúdios</a></li>
-                <li class="nav-item"><a class="nav-link" href="../gestao/gestao_modalidades.html">Gestão de Modalidades</a></li>
-                <li class="nav-item"><a class="nav-link" href="../gestao/gestao_presencas.html">Gestão de Presenças</a></li>
-                <li class="nav-item"><a class="nav-link" href="../gestao/gestao_inscricoes.html">Gestão de Inscrições</a></li>
+                <li class="nav-item"><a class="nav-link" href="../gestao/gestao_utilizadores.html">User Management</a></li>
+                <li class="nav-item"><a class="nav-link" href="../gestao/gestao_enceducacao.html">Parent/Guardian Management</a></li>
+                <li class="nav-item"><a class="nav-link" href="../gestao/gestao_professores.html">Instructor Management</a></li>
+                <li class="nav-item"><a class="nav-link" href="../gestao/gestao_direcao.html">Administration Management</a></li>
+                <li class="nav-item"><a class="nav-link" href="../gestao/gestao_horarios.html">Schedule Management</a></li>
+                <li class="nav-item"><a class="nav-link" href="../gestao/gestao_aulas.html">Class Management</a></li>
+                <li class="nav-item"><a class="nav-link" href="../gestao/gestao_estudios.html">Studio Management</a></li>
+                <li class="nav-item"><a class="nav-link" href="../gestao/gestao_modalidades.html">Class Type Management</a></li>
+                <li class="nav-item"><a class="nav-link" href="../gestao/gestao_presencas.html">Attendance Management</a></li>
+                <li class="nav-item"><a class="nav-link" href="../gestao/gestao_inscricoes.html">Enrollment Management</a></li>
               </ul>
             </div>
           </li>
-          <li class="nav-item nav-category">Gestão de Aprovações</li>
+          <li class="nav-item nav-category">Approval Management</li>
           <li class="nav-item">
             <a class="nav-link" data-bs-toggle="collapse" href="#form-elements" aria-expanded="false" aria-controls="form-elements">
               <i class="menu-icon fa fa-check"></i>
-              <span class="menu-title">Atribuições</span>
+              <span class="menu-title">Assignments</span>
               <i class="menu-arrow"></i>
             </a>
             <div class="collapse" id="form-elements">
               <ul class="nav flex-column sub-menu">
-                <li class="nav-item"><a class="nav-link" href="../atribuicao/atribuicao_atrsalas.html">Atribuições de Salas</a></li>
-                <li class="nav-item"><a class="nav-link" href="../atribuicao/atribuicao_aluguer.html">Atribuições de Aluguer</a></li>
+                <li class="nav-item"><a class="nav-link" href="../atribuicao/atribuicao_atrsalas.html">Room Assignments</a></li>
+                <li class="nav-item"><a class="nav-link" href="../atribuicao/atribuicao_aluguer.html">Rental Assignments</a></li>
               </ul>
             </div>
           </li>
-          <li class="nav-item nav-category">Financeiro</li>
+          <li class="nav-item nav-category">Finance</li>
           <li class="nav-item">
             <a class="nav-link" data-bs-toggle="collapse" href="#tables" aria-expanded="true" aria-controls="tables">
               <i class="menu-icon fa fa-bank"></i>
-              <span class="menu-title">Financeiro</span>
+              <span class="menu-title">Finance</span>
               <i class="menu-arrow"></i>
             </a>
             <div class="collapse show" id="tables">
               <ul class="nav flex-column sub-menu">
-                <li class="nav-item"><a class="nav-link active" href="faturacao_validacaofaturacao.html">Validação e Faturação</a></li>
+                <li class="nav-item"><a class="nav-link active" href="faturacao_validacaofaturacao.html">Validation and Billing</a></li>
               </ul>
             </div>
           </li>
@@ -132,15 +132,15 @@
           <li class="nav-item">
             <a class="nav-link" data-bs-toggle="collapse" href="#icons" aria-expanded="false" aria-controls="icons">
               <i class="menu-icon fa fa-suitcase"></i>
-              <span class="menu-title">Inventário</span>
+              <span class="menu-title">Inventory</span>
               <i class="menu-arrow"></i>
             </a>
             <div class="collapse" id="icons">
               <ul class="nav flex-column sub-menu">
                 <li class="nav-item"><a class="nav-link" href="../inventario/inventario_figurinos.html">Figurinos</a></li>
-                <li class="nav-item"><a class="nav-link" href="../inventario/inventario_acessorios.html">Acessórios</a></li>
-                <li class="nav-item"><a class="nav-link" href="../inventario/inventario_cenarios.html">Cenários</a></li>
-                <li class="nav-item"><a class="nav-link" href="../inventario/inventario_todos.html">Todos</a></li>
+                <li class="nav-item"><a class="nav-link" href="../inventario/inventario_acessorios.html">Accessories</a></li>
+                <li class="nav-item"><a class="nav-link" href="../inventario/inventario_cenarios.html">Sets</a></li>
+                <li class="nav-item"><a class="nav-link" href="../inventario/inventario_todos.html">All</a></li>
               </ul>
             </div>
           </li>
@@ -156,12 +156,12 @@
 
                   <div class="row mb-3">
                     <div class="col-8">
-                      <h2 id="form-titulo"><b>Novo Pagamento</b></h2>
-                      <p style="color: #64748b;">Preencha os dados do pagamento abaixo</p>
+                      <h2 id="form-titulo"><b>New Payment</b></h2>
+                      <p style="color: #64748b;">Enter the payment details below</p>
                     </div>
                     <div class="col-4 text-end">
                       <a href="../faturacao/faturacao_validacaofaturacao.html" class="btn btn-white">
-                        <i class="fa fa-arrow-left"></i> Voltar
+                        <i class="fa fa-arrow-left"></i> Back
                       </a>
                     </div>
                   </div>
@@ -173,11 +173,11 @@
 
                   <!-- TIPO -->
                   <div class="form-group row mb-3">
-                    <label class="col-sm-3 col-form-label fw-semibold">Tipo de Pagamento</label>
+                    <label class="col-sm-3 col-form-label fw-semibold">Payment Type</label>
                     <div class="col-sm-9">
                       <select class="form-control" id="tipo_pagamento">
-                        <option value="1">1 — Mensalidade</option>
-                        <option value="2">2 — Artefacto</option>
+                        <option value="1">1 — Membership Fee</option>
+                        <option value="2">2 — Item</option>
                         <option value="3">3 — Coaching</option>
                       </select>
                     </div>
@@ -185,26 +185,26 @@
 
                   <!-- ENCARREGADO -->
                   <div class="form-group row mb-3">
-                    <label class="col-sm-3 col-form-label fw-semibold">Encarregado de Educação</label>
+                    <label class="col-sm-3 col-form-label fw-semibold">Parent/Guardian</label>
                     <div class="col-sm-9">
                       <select class="form-control" id="id_enceducacao">
-                        <option value="">A carregar encarregados...</option>
+                        <option value="">Loading parents/guardians...</option>
                       </select>
-                      <small class="text-muted">Selecione o responsável pelo pagamento</small>
+                      <small class="text-muted">Select the person responsible for the payment</small>
                     </div>
                   </div>
  
                   <!-- VALOR -->
                   <div class="form-group row mb-3">
-                    <label class="col-sm-3 col-form-label fw-semibold">Valor (€)</label>
+                    <label class="col-sm-3 col-form-label fw-semibold">Amount (€)</label>
                     <div class="col-sm-9">
-                      <input type="number" class="form-control" id="valor" placeholder="Ex: 45" min="0"/>
+                      <input type="number" class="form-control" id="valor" placeholder="e.g. 45" min="0"/>
                     </div>
                   </div>
 
                   <!-- DATA -->
                   <div class="form-group row mb-3">
-                    <label class="col-sm-3 col-form-label fw-semibold">Data</label>
+                    <label class="col-sm-3 col-form-label fw-semibold">Date</label>
                     <div class="col-sm-9">
                       <input type="date" class="form-control" id="data_pagamento"/>
                     </div>
@@ -213,9 +213,9 @@
                   <hr>
 
                   <div class="text-end">
-                    <a href="../faturacao/faturacao_validacaofaturacao.html" class="btn btn-white me-2">Cancelar</a>
+                    <a href="../faturacao/faturacao_validacaofaturacao.html" class="btn btn-white me-2">Cancel</a>
                     <button class="btn btn-dark" onclick="guardarPagamento(event)">
-                      <i class="fa fa-save"></i> Guardar
+                      <i class="fa fa-save"></i> Save
                     </button>
                   </div>
 

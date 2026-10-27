@@ -14,6 +14,102 @@ const API_AULAS_PRIVADAS = "https://it-project-backend-jjju.onrender.com/api/aul
 const API_PAGAMENTOS = "https://it-project-backend-jjju.onrender.com/api/pagamentos";
 const API_VERIFICAR = "https://it-project-backend-jjju.onrender.com/api/verificar";
 
+const ADMIN_DISPLAY_TRANSLATIONS = new Map([
+    ["Ativo", "Active"],
+    ["Inativo", "Inactive"],
+    ["Presente", "Present"],
+    ["Ausente", "Absent"],
+    ["Pendente", "Pending"],
+    ["Pedido", "Request"],
+    ["A Aguardar", "Awaiting"],
+    ["Agendada", "Scheduled"],
+    ["Realizada", "Completed"],
+    ["Concluida", "Completed"],
+    ["Concluída", "Completed"],
+    ["Falta", "Absent"],
+    ["Cancelada", "Cancelled"],
+    ["Paga", "Paid"],
+    ["Disponível", "Available"],
+    ["Indisponível", "Unavailable"],
+    ["Alugado", "Rented"],
+    ["Aprovada", "Approved"],
+    ["Rejeitada", "Rejected"],
+    ["Recusada", "Rejected"],
+    ["Aprovado", "Approved"],
+    ["Rejeitado", "Rejected"],
+    ["Indefinido", "Undefined"],
+    ["Figurino", "Costume"],
+    ["Acessório", "Accessory"],
+    ["Cenário", "Set"],
+    ["Outros", "Other"],
+    ["Novo", "New"],
+    ["Como Novo", "Like New"],
+    ["Bom Estado", "Good Condition"],
+    ["Usado", "Used"],
+    ["Professor", "Instructor"],
+    ["Docente", "Instructor"],
+    ["Encarregado", "Parent/Guardian"],
+    ["Aluno", "Student"],
+    ["Direção", "Administration"],
+]);
+
+function translateAdminDisplayValue(value) {
+    return typeof value === "string" ? ADMIN_DISPLAY_TRANSLATIONS.get(value) || value : value;
+}
+
+(() => {
+    const sidebar = document.querySelector(".sidebar");
+    if (!sidebar) return;
+
+    const translations = new Map([
+        ["Gestão", "Management"],
+        ["Gestão da Informação", "Information Management"],
+        ["Gestão de Utilizadores", "User Management"],
+        ["Gestão de Encarregados de Educação", "Parent/Guardian Management"],
+        ["Gestão de Professores", "Instructor Management"],
+        ["Gestão de Direção", "Administration Management"],
+        ["Gestão de Horários", "Schedule Management"],
+        ["Gestão de Aulas", "Class Management"],
+        ["Gestão de Estúdios", "Studio Management"],
+        ["Gestão de Modalidades", "Class Type Management"],
+        ["Gestão de Presenças", "Attendance Management"],
+        ["Gestão de Inscrições", "Enrollment Management"],
+        ["Gestão de Aprovações", "Approval Management"],
+        ["Atribuições", "Assignments"],
+        ["Atribuições de Salas", "Room Assignments"],
+        ["Atribuições de Aluguer", "Rental Assignments"],
+        ["Financeiro", "Finance"],
+        ["Validação e Faturação", "Validation and Invoicing"],
+        ["MarketPlace", "Marketplace"],
+        ["Inventário", "Inventory"],
+        ["Figurinos", "Costumes"],
+        ["Acessórios", "Accessories"],
+        ["Cenários", "Scenery"],
+        ["Todos", "All Items"],
+    ]);
+    const welcomeTranslations = new Map([
+        ["Bom dia,", "Good morning,"],
+        ["Esta é a sua visão geral de trabalho", "Here is your work overview"],
+        ["Atribuições de aluguer de artefactos", "Item rental assignments"],
+    ]);
+    const walker = document.createTreeWalker(sidebar, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+        const label = node.nodeValue.trim();
+        const translated = translations.get(label);
+        if (translated) node.nodeValue = node.nodeValue.replace(label, translated);
+    }
+
+    document.querySelectorAll(".welcome-text, .welcome-sub-text").forEach((element) => {
+        element.childNodes.forEach((child) => {
+            if (child.nodeType !== Node.TEXT_NODE) return;
+            const text = child.nodeValue.trim();
+            const translated = welcomeTranslations.get(text);
+            if (translated) child.nodeValue = child.nodeValue.replace(text, translated);
+        });
+    });
+})();
+
 // Desenvolvimento local (descomentar e comentar o bloco acima):
 /*const API_URL = "http://localhost:8080/api/utilizadores";
 const API_INVENTARIO = "http://localhost:8080/api/inventario";
@@ -42,8 +138,8 @@ function injetarModaisAdmin() {
           <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content" style="border-radius: 12px; border: none; box-shadow: 0 20px 50px rgba(0,0,0,0.15);">
               <div class="modal-header border-0 pb-0">
-                <h5 class="modal-title fw-bold" id="admin-dialog-notify-title">Informação</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                <h5 class="modal-title fw-bold" id="admin-dialog-notify-title">Information</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
               </div>
               <div class="modal-body pt-2">
                 <p id="admin-dialog-notify-body" class="mb-0" style="color: #475569; line-height: 1.5;"></p>
@@ -58,15 +154,15 @@ function injetarModaisAdmin() {
           <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content" style="border-radius: 12px; border: none; box-shadow: 0 20px 50px rgba(0,0,0,0.15);">
               <div class="modal-header border-0 pb-0">
-                <h5 class="modal-title fw-bold" id="admin-dialog-confirm-title">Confirmar</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                <h5 class="modal-title fw-bold" id="admin-dialog-confirm-title">Confirm</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
               </div>
               <div class="modal-body pt-2">
                 <p id="admin-dialog-confirm-body" class="mb-0" style="color: #475569; line-height: 1.5;"></p>
               </div>
               <div class="modal-footer border-0 pt-0 gap-2">
-                <button type="button" class="btn btn-light" id="admin-dialog-confirm-cancel" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-primary px-4" id="admin-dialog-confirm-ok">Confirmar</button>
+                <button type="button" class="btn btn-light" id="admin-dialog-confirm-cancel" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary px-4" id="admin-dialog-confirm-ok">Confirm</button>
               </div>
             </div>
           </div>
@@ -93,7 +189,7 @@ function adminNotificar(titulo, mensagem, tipo = "info") {
     injetarModaisAdmin();
     const titleEl = document.getElementById("admin-dialog-notify-title");
     const bodyEl = document.getElementById("admin-dialog-notify-body");
-    if (titleEl) titleEl.textContent = titulo || "Informação";
+    if (titleEl) titleEl.textContent = titulo || "Information";
     if (bodyEl) bodyEl.textContent = mensagem || "";
     if (tipo === "success" && titleEl) titleEl.style.color = "#059669";
     else if (tipo === "error" && titleEl) titleEl.style.color = "#dc2626";
@@ -109,7 +205,7 @@ function adminConfirmar(titulo, mensagem) {
     injetarModaisAdmin();
     return new Promise((resolve) => {
         adminConfirmResolve = resolve;
-        document.getElementById("admin-dialog-confirm-title").textContent = titulo || "Confirmar";
+        document.getElementById("admin-dialog-confirm-title").textContent = titulo || "Confirm";
         document.getElementById("admin-dialog-confirm-body").textContent = mensagem || "";
 
         const el = document.getElementById("admin-dialog-confirm");
@@ -139,7 +235,7 @@ function ativarSubstituicaoAlertasAdmin() {
     if (window.__adminAlertsSubstituidos) return;
     window.__adminAlertsSubstituidos = true;
     window.alert = function (mensagem) {
-        adminNotificar("Informação", String(mensagem ?? ""));
+        adminNotificar("Information", String(mensagem ?? ""));
     };
 }
 
@@ -196,7 +292,7 @@ function personalizarDashboard() {
 
   // 2. VALIDAR ACESSO
   if (!user || user.tipo != 3) {
-    alert("Acesso restrito à Direção!");
+    alert("Access restricted to administrators!");
     window.location.replace(window.location.origin + "/index.html");
     return;
   }
@@ -360,7 +456,7 @@ function obterSegundaSemana(offset = 0) {
 
 function obterDiasSemana(offset = 0) {
     const segunda = obterSegundaSemana(offset);
-    const nomes = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+    const nomes = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const dias = [];
     for (let i = 0; i < 6; i++) {
         const d = new Date(segunda);
@@ -426,22 +522,35 @@ function calcularPosicaoBloco(hInicioStr, hFimStr) {
 }
 
 function textoEstudio(idEstudio, estudioObj) {
-    if (estudioObj?.idEstudio) return `Estúdio ${estudioObj.idEstudio}`;
+    if (estudioObj?.idEstudio) return `Studio ${estudioObj.idEstudio}`;
     if (estudioObj?.nome) return estudioObj.nome;
-    if (idEstudio) return `Estúdio ${idEstudio}`;
-    return "Estúdio a definir";
+    if (idEstudio) return `Studio ${idEstudio}`;
+    return "Studio to be determined";
 }
 
 function formatarDiaSemana(diaSemana) {
     if (!diaSemana) return "—";
     const s = String(diaSemana).trim();
+    const diasEmIngles = {
+        "segunda-feira": "Monday",
+        "terça-feira": "Tuesday",
+        "quarta-feira": "Wednesday",
+        "quinta-feira": "Thursday",
+        "sexta-feira": "Friday",
+        "sábado": "Saturday",
+        "domingo": "Sunday",
+    };
+    const diaNormalizado = s.toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(diasEmIngles, diaNormalizado)) {
+        return diasEmIngles[diaNormalizado];
+    }
     return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
 function formatarDataPT(dia) {
     const d = parseDataAula(dia);
     if (!d) return dia || "—";
-    return d.toLocaleDateString("pt-PT", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    return d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 }
 
 function desenharGutter(gutterId) {
@@ -527,10 +636,10 @@ function abrirModalCoaching(aula, pos) {
     const formato = aula.tipoAula?.descricao || "Coaching";
     const docNome = aula.docente
         ? `${aula.docente.nome} ${aula.docente.apelido || ""}`.trim()
-        : "Professor";
+        : "Instructor";
     const aluno = aula.encEducacao
         ? `${aula.encEducacao.nomeAluno || ""} ${aula.encEducacao.apelidoAluno || ""}`.trim()
-        : "Aluno";
+        : "Student";
 
     document.getElementById("modal-coach-titulo").textContent = `${formato} · ${modNome}`;
     document.getElementById("modal-coach-data").textContent = formatarDataPT(aula.dia);
@@ -538,7 +647,7 @@ function abrirModalCoaching(aula, pos) {
     document.getElementById("modal-coach-professor").textContent = docNome;
     document.getElementById("modal-coach-aluno").textContent = aluno;
     document.getElementById("modal-coach-estudio").textContent = textoEstudio(null, aula.estudio);
-    document.getElementById("modal-coach-estado").textContent = aula.estado || "—";
+    document.getElementById("modal-coach-estado").textContent = translateAdminDisplayValue(aula.estado) || "—";
     document.getElementById("modal-coach-formato").textContent = formato;
     document.getElementById("modal-coach-preco").textContent = `${aula.duracao || "—"} min · ${aula.preco != null ? `${aula.preco}€` : "—"}`;
 
@@ -564,7 +673,7 @@ async function recarregarAulasPrivadasDashboard() {
 
 async function eliminarCoachingDashboard() {
     if (!coachingModalAtual?.idAulaPrivada) return;
-    if (!confirm("Tem a certeza que deseja eliminar este coaching?")) return;
+    if (!confirm("Are you sure you want to delete this coaching session?")) return;
 
     try {
         const response = await fetchComToken(
@@ -577,11 +686,11 @@ async function eliminarCoachingDashboard() {
             coachingModalAtual = null;
             await recarregarAulasPrivadasDashboard();
         } else {
-            alert("Erro ao eliminar: " + (await response.text()));
+            alert("Error deleting: " + (await response.text()));
         }
     } catch (e) {
         console.error("Erro ao eliminar coaching:", e);
-        alert("Erro ao eliminar o coaching.");
+        alert("Error deleting the coaching session.");
     }
 }
 
@@ -591,7 +700,7 @@ function atualizarLabelSemana() {
     const dias = obterDiasSemana(weekOffset);
     const inicio = dias[0];
     const fim = dias[5];
-    const fmt = (d) => d.date.toLocaleDateString("pt-PT", { day: "numeric", month: "short" });
+    const fmt = (d) => d.date.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
     el.textContent = `${fmt(inicio)} – ${fmt(fim)}`;
 }
 
@@ -1052,7 +1161,7 @@ async function carregarUtilizadores() {
 
     utilizadores.forEach((user) => {
       // Formatar a data (dt) para algo legível
-      const dataFormatada = new Date(user.dt).toLocaleDateString("pt-PT");
+      const dataFormatada = new Date(user.dt).toLocaleDateString("en-GB");
 
       const tr = document.createElement("tr");
       tr.innerHTML = `
@@ -1061,7 +1170,7 @@ async function carregarUtilizadores() {
                 <td>******</td>
                 <td>
                     <label class="badge ${user.isactive === 1 ? "badge-success" : "badge-danger"}">
-                        ${user.isactive === 1 ? "Ativo" : "Inativo"}
+                        ${user.isactive === 1 ? "Active" : "Inactive"}
                     </label>
                 </td>
                 <td>${dataFormatada}</td>
@@ -1114,7 +1223,7 @@ async function editarUtilizadores(id) {
     
   } catch (error) {
     console.error("Erro detalhado:", error);
-    alert("Erro ao carregar dados do utilizador.");
+    alert("Error loading user data.");
   }
 }
 
@@ -1125,7 +1234,7 @@ async function guardarUtilizadores(event) {
 
   // Validação: Se não houver ID, não prosseguimos com a edição
   if (!id) {
-    alert("Erro: ID do utilizador não encontrado. Não é possível editar.");
+    alert("Error: User ID not found. Cannot edit.");
     return;
   }
 
@@ -1149,22 +1258,22 @@ async function guardarUtilizadores(event) {
     });
 
     if (response.ok) {
-      alert("Utilizador atualizado com sucesso!");
+      alert("User updated successfully!");
       // Redireciona de volta para a lista de utilizadores
       window.location.href = "../gestao/gestao_utilizadores.html";
     } else {
       const erro = await response.text();
-      alert("Erro ao atualizar utilizador: " + erro);
+      alert("Error updating user: " + erro);
     }
   } catch (error) {
     console.error("Erro na submissão:", error);
-    alert("Erro de comunicação com o servidor.");
+    alert("Server communication error.");
   }
 }
 
 //ELIMINAR UTILIZADOR
 async function eliminarUtilizador(id) {
-  const confirmacao = confirm("Atenção: Ao eliminar este utilizador, todos os perfis associados (Docente/Aluno/Direção) serão removidos. Confirmar?");
+  const confirmacao = confirm("Warning: Deleting this user will also remove all associated profiles (Instructor/Student/Administration). Continue?");
   
   if (!confirmacao) return;
 
@@ -1174,10 +1283,10 @@ async function eliminarUtilizador(id) {
     });
 
     if (response.ok) {
-      alert("Utilizador removido com sucesso!");
+      alert("User removed successfully!");
       location.reload(); // Recarrega a tabela atual
     } else {
-      alert("Erro ao eliminar utilizador da base de dados.");
+      alert("Error deleting user from the database.");
     }
   } catch (error) {
     console.error("Erro ao eliminar:", error);
@@ -1270,7 +1379,7 @@ async function editarEncarregado(id) {
 
     } catch (error) {
         console.error("Erro completo ao carregar:", error);
-        alert("Erro ao carregar dados do Encarregado e Utilizador.");
+        alert("Error loading parent/guardian and user data.");
     }
 }
 
@@ -1304,21 +1413,21 @@ async function guardarEncarregado(event) {
         });
 
         if (response.ok) {
-            alert("Sucesso: Encarregado e Utilizador atualizados!");
+            alert("Success: Parent/guardian and user updated!");
             window.location.href = "../gestao/gestao_enceducacao.html";
         } else {
             const errorMsg = await response.text();
-            alert("Erro ao guardar: " + errorMsg);
+            alert("Error saving: " + errorMsg);
         }
     } catch (error) {
         console.error("Erro na submissão:", error);
-        alert("Erro de comunicação com o servidor.");
+        alert("Server communication error.");
     }
 }
 
 // Use a função que já temos para utilizadores gerais
 async function eliminarEncarregado(id) {
-    if (!confirm("Aviso: Eliminar o encarregado. Continuar?")) return;
+    if (!confirm("Warning: Delete this parent/guardian? Continue?")) return;
     
     // Chamamos o endpoint de delete do utilizador (o CASCADE trata o resto)
     const response = await fetchComToken(`${API_URL}/utilizadores/utilizador/${id}`, {
@@ -1326,7 +1435,7 @@ async function eliminarEncarregado(id) {
     });
 
     if (response.ok) {
-        alert("Eliminado com sucesso!");
+        alert("Deleted successfully!");
         location.reload();
     }
 }
@@ -1438,10 +1547,10 @@ async function guardarDocente(event) {
         });
 
         if (response.ok) {
-            alert("Docente guardado com sucesso!");
+            alert("Instructor saved successfully!");
             window.location.href = "../gestao/gestao_professores.html";
         } else {
-            alert("Erro ao guardar docente.");
+            alert("Error saving instructor.");
         }
     } catch (error) {
         console.error("Erro:", error);
@@ -1534,10 +1643,10 @@ async function guardarDirecao(event) {
     });
 
     if (response.ok) {
-        alert("Membro da Direção guardado!");
+        alert("Administration member saved!");
         window.location.href = "../gestao/gestao_direcao.html";
     } else {
-        alert("Erro ao guardar membro da direção.");
+        alert("Error saving administration member.");
     }
 }
 //#endregion
@@ -1627,7 +1736,7 @@ async function carregarOpcoesHorario() {
         const selectEst = document.getElementById("id_estudio");
         
         if (selectEst) {
-            selectEst.innerHTML = '<option value="">Selecione Estúdio...</option>';
+            selectEst.innerHTML = '<option value="">Select a studio...</option>';
             estudios.forEach(e => {
                 selectEst.innerHTML += `<option value="${e.idEstudio}">Sala ${e.idEstudio} (Cap: ${e.alocacao})</option>`;
             });
@@ -1707,10 +1816,10 @@ async function guardarHorario(event) {
         });
 
         if (response.ok) {
-            alert("Horário guardado com sucesso!");
+            alert("Schedule saved successfully!");
             window.location.href = "../gestao/gestao_horarios.html"; 
         } else {
-            alert("Erro ao guardar: " + await response.text());
+            alert("Error saving: " + await response.text());
         }
     } catch (error) {
         console.error("Erro no fetch:", error);
@@ -1750,16 +1859,16 @@ async function editarHorarios(id) {
 
 // --- 6. ELIMINAR (Igual) ---
 async function eliminarHorario(id) {
-    if (!confirm("Tem a certeza que deseja eliminar esta Aula do Horário?")) return;
+    if (!confirm("Are you sure you want to delete this scheduled class?")) return;
 
     try {
         const response = await fetchComToken(`${API_HORARIO}/eliminar/${id}`, { method: 'DELETE' });
 
         if (response.ok) {
-            alert("Horário eliminado com sucesso!");
+            alert("Schedule deleted successfully!");
             carregarHorarios(); 
         } else {
-            alert("Não foi possível eliminar: " + await response.text());
+            alert("Could not delete: " + await response.text());
         }
     } catch (error) {
         console.error("Erro ao eliminar horário:", error);
@@ -1806,7 +1915,7 @@ async function carregarAulasPrivadas() {
             <td>${aula.horaFim}</td>
             <td>${aula.duracao} min</td>
             <td>${aula.preco}€</td>
-            <td><span class="badge ${aula.estado === "Cancelada" ? "bg-danger" : "bg-success"}">${aula.estado}</span></td>
+            <td><span class="badge ${aula.estado === "Cancelada" ? "bg-danger" : "bg-success"}">${translateAdminDisplayValue(aula.estado)}</span></td>
             <td>
                 <a href="../forms/form_aulas_particulares.html?id=${aula.idAulaPrivada}" class="btn btn-dark p-2">
                     <i class="fa fa-pencil"></i>
@@ -1825,7 +1934,7 @@ async function carregarAulasPrivadas() {
 
 //  ELIMINAR
 async function eliminarAulaPrivada(id) {
-    if (!confirm("Tem a certeza que deseja eliminar esta aula privada?")) return;
+    if (!confirm("Are you sure you want to delete this private lesson?")) return;
 
     try {
         const response = await fetchComToken(`${API_AULAS_PRIVADAS}/eliminar/${id}`, {
@@ -1833,15 +1942,15 @@ async function eliminarAulaPrivada(id) {
         });
 
         if (response.ok) {
-            alert("Aula eliminada com sucesso!");
+            alert("Class deleted successfully!");
             carregarAulasPrivadas(); // Recarrega a tabela
         } else {
             const erroMsg = await response.text();
-            alert("Erro ao eliminar: " + erroMsg);
+            alert("Error deleting: " + erroMsg);
         }
     } catch (error) {
         console.error("Erro no fetch eliminar:", error);
-        alert("Erro de ligação ao servidor.");
+        alert("Could not connect to the server.");
     }
 }
 
@@ -2004,11 +2113,11 @@ async function guardarAulaPrivada(event) {
         });
 
         if (response.ok) {
-            alert("Aula Privada guardada e mapeada com sucesso!");
+            alert("Private lesson saved and scheduled successfully!");
             window.location.href = "../gestao/gestao_horarios.html";
         } else {
             const erroTexto = await response.text();
-            alert("Erro do Servidor: " + erroTexto);
+            alert("Server error: " + erroTexto);
         }
     } catch (error) {
         console.error("Erro no fetch:", error);
@@ -2036,7 +2145,7 @@ async function carregarAulasDadas() {
         tbody.innerHTML = "";
 
         if (aulas.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="8" class="text-center text-muted">Nenhum histórico de aulas encontrado.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="8" class="text-center text-muted">No class history found.</td></tr>`;
             return;
         }
 
@@ -2054,7 +2163,7 @@ async function carregarAulasDadas() {
             }
 
             // 2. Tipo de Aula (Como tem a relação no Java, já vem no JSON se não for null)
-            const nomeTipoAula = aula.tipoAula ? aula.tipoAula.descricao : `Cód: ${aula.cod_tipoaula || '-'}`;
+            const nomeTipoAula = aula.tipoAula ? aula.tipoAula.descricao : `Code: ${aula.cod_tipoaula || '-'}`;
 
             // 3. Formatação do Estúdio
             const nomeEstudio = aula.idEstudio ? `Sala ${aula.idEstudio}` : "-";
@@ -2186,11 +2295,11 @@ async function guardarEstudio(event) {
         });
 
         if (response.ok) {
-            alert("Estúdio guardado com sucesso!");
+            alert("Studio saved successfully!");
             window.location.href = "../gestao/gestao_estudios.html"; 
         } else {
             const erroTexto = await response.text();
-            alert("Erro ao guardar: " + erroTexto);
+            alert("Error saving: " + erroTexto);
         }
     } catch (error) {
         console.error("Erro no fetch guardar Estudio:", error);
@@ -2220,7 +2329,7 @@ async function editarEstudio(id) {
 
 // Função para Eliminar
 async function eliminarEstudio(id) {
-    if (!confirm("Tem a certeza que deseja eliminar este estúdio?")) return;
+    if (!confirm("Are you sure you want to delete this studio?")) return;
     
     try {
         // AQUI: Este já estava certo com o teu @DeleteMapping("/eliminar/{id}")
@@ -2229,11 +2338,11 @@ async function eliminarEstudio(id) {
         });
         
         if (response.ok) {
-            alert("Estúdio eliminado com sucesso!");
+            alert("Studio deleted successfully!");
             carregarEstudios(); // Recarrega a tabela automaticamente
         } else {
             const erroMsg = await response.text();
-            alert("Erro ao eliminar: " + erroMsg);
+            alert("Error deleting: " + erroMsg);
         }
     } catch (error) {
         console.error("Erro no fetch eliminar estúdio:", error);
@@ -2293,11 +2402,11 @@ async function guardarTipoAula(event) {
         });
 
         if (response.ok) {
-            alert("Tipo de Aula guardado com sucesso!");
+            alert("Class type saved successfully!");
             window.location.href = "../gestao/gestao_estudios.html"; 
         } else {
             const erroTexto = await response.text();
-            alert("Erro ao guardar: " + erroTexto);
+            alert("Error saving: " + erroTexto);
         }
     } catch (error) {
         console.error("Erro no fetch guardar Tipo Aula:", error);
@@ -2323,7 +2432,7 @@ async function editarTipoAula(id) {
 
 // --- ELIMINAR TIPO DE AULA ---
 async function eliminarTipoAula(id) {
-    if (!confirm("Atenção: Ao eliminar este Tipo de Aula, pode afetar as aulas agendadas com ele! Deseja continuar?")) return;
+    if (!confirm("Warning: Deleting this class type may affect classes scheduled for it. Continue?")) return;
     
     try {
         const response = await fetchComToken(`${API_TIPO_AULA}/eliminar/${id}`, { 
@@ -2331,11 +2440,11 @@ async function eliminarTipoAula(id) {
         });
         
         if (response.ok) {
-            alert("Eliminado com sucesso!");
+            alert("Deleted successfully!");
             carregarTiposAula(); // Recarrega a tua tabela
         } else {
             const erroMsg = await response.text();
-            alert("Erro ao eliminar: " + erroMsg);
+            alert("Error deleting: " + erroMsg);
         }
     } catch (error) {
         console.error("Erro no fetch eliminar Tipo Aula:", error);
@@ -2403,11 +2512,11 @@ async function guardarModalidade(event) {
         });
 
         if (response.ok) {
-            alert("Modalidade guardada com sucesso!");
+            alert("Class type saved successfully!");
             window.location.href = "../gestao/gestao_modalidades.html"; 
         } else {
             const erroTexto = await response.text();
-            alert("Erro ao guardar: " + erroTexto);
+            alert("Error saving: " + erroTexto);
         }
     } catch (error) {
         console.error("Erro no fetch guardar modalidade:", error);
@@ -2432,7 +2541,7 @@ async function editarModalidade(id) {
 
 // --- ELIMINAR MODALIDADE ---
 async function eliminarModalidade(id) {
-    if (!confirm("Atenção: Eliminar uma modalidade pode afetar outras ações! Deseja mesmo continuar?")) return;
+    if (!confirm("Warning: Deleting a class type may affect other records. Are you sure you want to continue?")) return;
     
     try {
         const response = await fetchComToken(`${API_MODALIDADE}/eliminar/${id}`, { 
@@ -2440,11 +2549,11 @@ async function eliminarModalidade(id) {
         });
         
         if (response.ok) {
-            alert("Modalidade eliminada com sucesso!");
+            alert("Class type deleted successfully!");
             carregarModalidadesGeral(); // Recarrega a tabela
         } else {
             const erroMsg = await response.text();
-            alert("Não é possível eliminar: " + erroMsg);
+            alert("Cannot delete: " + erroMsg);
         }
     } catch (error) {
         console.error("Erro no fetch eliminar modalidade:", error);
@@ -2558,11 +2667,11 @@ async function guardarModalidadeDocente(event) {
         });
 
         if (response.ok) {
-            alert("Professor associado à modalidade com sucesso!");
+            alert("Instructor assigned to class type successfully!");
             window.location.href = "../gestao/gestao_modalidades.html"; 
         } else {
             const erroTexto = await response.text();
-            alert("Erro ao guardar: " + erroTexto);
+            alert("Error saving: " + erroTexto);
         }
     } catch (error) {
         console.error("Erro no fetch:", error);
@@ -2597,16 +2706,16 @@ async function editarModalidadeDocente(id) {
 
 // --- 5. ELIMINAR ATRIBUIÇÃO ---
 async function eliminarModalidadeDocente(id) {
-    if (!confirm("Remover este professor da modalidade?")) return;
+    if (!confirm("Remove this instructor from the class type?")) return;
     
     try {
         const response = await fetchComToken(`${API_MODALIDADE}/modalidade-docente/eliminar/${id}`, { method: 'DELETE' });
         
         if (response.ok) {
-            alert("Atribuição removida com sucesso!");
+            alert("Assignment removed successfully!");
             carregarModalidadesDocente(); // Assumindo que é esta a função que lista na tabela
         } else {
-            alert("Erro ao remover: " + await response.text());
+            alert("Error removing: " + await response.text());
         }
     } catch (error) {
         console.error("Erro ao eliminar:", error);
@@ -2643,7 +2752,7 @@ async function carregarPresencas() {
         tbody.innerHTML = "";
 
         if (presencas.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted">Nenhum registo de presenças encontrado.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted">No attendance records found.</td></tr>`;
             return;
         }
 
@@ -2684,7 +2793,7 @@ async function carregarPresencas() {
                 else if (est.includes("falta") || est.includes("ausente") || est === "não") corEstado = "badge-outline-danger";
                 else if (est.includes("justificad")) corEstado = "badge-outline-warning";
             }
-            const badgeEstado = `<span class="badge ${corEstado}">${p.estado || 'Indefinido'}</span>`;
+            const badgeEstado = `<span class="badge ${corEstado}">${translateAdminDisplayValue(p.estado || 'Indefinido')}</span>`;
 
             // --- INJETAR NA TABELA ---
             const tr = document.createElement("tr");
@@ -2745,7 +2854,7 @@ async function carregarInscricoes() {
     tbody.innerHTML = "";
 
     if (lista.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="4" class="text-center text-muted">N/A - Nenhuma inscrição encontrada</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="4" class="text-center text-muted">N/A - No enrollment found</td></tr>`;
       return;
     }
 
@@ -2858,7 +2967,7 @@ async function guardarInscricao(event) {
 
     // 2. Pequena validação de segurança para garantir que ninguém grava em branco
     if (!idAluno || !idModalidade) {
-        alert("Por favor, selecione o Aluno e a Modalidade!");
+        alert("Please select a student and a class type!");
         return;
     }
 
@@ -2877,12 +2986,12 @@ async function guardarInscricao(event) {
         });
 
         if (response.ok) {
-            alert("Inscrição guardada com sucesso!");
+            alert("Enrollment saved successfully!");
             // Redireciona o utilizador de volta para a tabela
             window.location.href = "../gestao/gestao_inscricoes.html"; 
         } else {
             const erroTexto = await response.text();
-            alert("Erro ao guardar a inscrição: " + erroTexto);
+            alert("Error saving enrollment: " + erroTexto);
         }
     } catch (error) {
         console.error("Erro no fetch guardar Inscrição:", error);
@@ -2891,16 +3000,16 @@ async function guardarInscricao(event) {
 
 // --- 5. ELIMINAR INSCRIÇÃO ---
 async function eliminarInscricao(id) {
-    if (!confirm("Tem a certeza que deseja eliminar esta inscrição?")) return;
+    if (!confirm("Are you sure you want to delete this enrollment?")) return;
     
     try {
         const response = await fetchComToken(`${API_INSCRICOES}/eliminar/${id}`, { method: 'DELETE' });
         
         if (response.ok) {
-            alert("Inscrição eliminada!");
+            alert("Enrollment deleted!");
             carregarInscricoes(); // Atualiza a tabela
         } else {
-            alert("Erro ao eliminar: " + await response.text());
+            alert("Error deleting: " + await response.text());
         }
     } catch (error) {
         console.error("Erro no fetch eliminar Inscrição:", error);
@@ -2953,7 +3062,7 @@ function nomeEncarregadoAluguer(idEnc) {
 
 function descricaoArtefactoAluguer(idArt) {
     const art = cacheArtefactosAluguer.find((a) => a.id === idArt);
-    return art ? `${art.descricao} (${art.categoria || "—"})` : `Peça #${idArt}`;
+    return art ? `${art.descricao} (${translateAdminDisplayValue(art.categoria) || "—"})` : `Item #${idArt}`;
 }
 
 async function carregarAtribuicoesAluguer() {
@@ -2967,7 +3076,7 @@ async function carregarAtribuicoesAluguer() {
 
         if (!respPend.ok || !respAct.ok) {
             const msg = !respPend.ok
-                ? "A API de alugueres ainda não está disponível. Confirme que o backend foi atualizado e publicado."
+                ? "The rentals API is not available yet. Make sure the backend has been updated and deployed."
                 : "Não foi possível carregar alugueres ativos.";
             const tbodyPend = document.getElementById("tabela-aluguer-pendentes");
             const tbodyAct = document.getElementById("tabela-aluguer-ativos");
@@ -3019,7 +3128,7 @@ async function carregarAtribuicoesAluguer() {
 
         tbodyPend.innerHTML = "";
         if (pendentes.length === 0) {
-            tbodyPend.innerHTML = `<tr><td colspan="6" class="text-center text-muted">Não há pedidos de aluguer pendentes.</td></tr>`;
+            tbodyPend.innerHTML = `<tr><td colspan="6" class="text-center text-muted">There are no pending rental requests.</td></tr>`;
         } else {
             const contagemPorPeca = {};
             pendentes.forEach((p) => {
@@ -3029,7 +3138,7 @@ async function carregarAtribuicoesAluguer() {
             pendentes.forEach((p) => {
                 const competicao =
                     contagemPorPeca[p.idArtefacto] > 1
-                        ? `<br><small class="text-warning">${contagemPorPeca[p.idArtefacto]} pedidos para esta peça</small>`
+                        ? `<br><small class="text-warning">${contagemPorPeca[p.idArtefacto]} requests for this item</small>`
                         : "";
                 const tr = document.createElement("tr");
                 tr.innerHTML = `
@@ -3053,7 +3162,7 @@ async function carregarAtribuicoesAluguer() {
 
         tbodyAct.innerHTML = "";
         if (activos.length === 0) {
-            tbodyAct.innerHTML = `<tr><td colspan="4" class="text-center text-muted">Não há alugueres ativos.</td></tr>`;
+            tbodyAct.innerHTML = `<tr><td colspan="4" class="text-center text-muted">There are no active rentals.</td></tr>`;
         } else {
             activos.forEach((p) => {
                 const tr = document.createElement("tr");
@@ -3077,55 +3186,55 @@ async function carregarAtribuicoesAluguer() {
 
 async function aprovarPedidoAluguer(id) {
     const ok = await adminConfirmar(
-        "Aprovar pedido",
-        "Aprovar este pedido de aluguer? Os outros pedidos pendentes da mesma peça serão recusados automaticamente.",
+        "Approve request",
+        "Approve this rental request? Other pending requests for the same item will be rejected automatically.",
     );
     if (!ok) return;
     try {
         const response = await fetchComToken(`${API_INVENTARIO}/aluguer/${id}/aprovar`, { method: "PUT" });
         if (response.ok) {
-            adminNotificar("Sucesso", "Pedido aprovado com sucesso.", "success");
+            adminNotificar("Success", "Request approved successfully.", "success");
             carregarAtribuicoesAluguer();
         } else {
-            adminNotificar("Erro", await response.text(), "error");
+            adminNotificar("Error", await response.text(), "error");
         }
     } catch (e) {
-        adminNotificar("Erro", "Erro de ligação ao aprovar o pedido.", "error");
+        adminNotificar("Error", "Connection error while approving the request.", "error");
     }
 }
 
 async function recusarPedidoAluguer(id) {
-    const ok = await adminConfirmar("Recusar pedido", "Tem a certeza que deseja recusar este pedido de aluguer?");
+    const ok = await adminConfirmar("Reject request", "Are you sure you want to reject this rental request?");
     if (!ok) return;
     try {
         const response = await fetchComToken(`${API_INVENTARIO}/aluguer/${id}/recusar`, { method: "PUT" });
         if (response.ok) {
-            adminNotificar("Pedido recusado", "O pedido foi marcado como recusado.", "success");
+            adminNotificar("Request rejected", "The request was marked as rejected.", "success");
             carregarAtribuicoesAluguer();
         } else {
-            adminNotificar("Erro", await response.text(), "error");
+            adminNotificar("Error", await response.text(), "error");
         }
     } catch (e) {
-        adminNotificar("Erro", "Erro de ligação ao recusar o pedido.", "error");
+        adminNotificar("Error", "Connection error while rejecting the request.", "error");
     }
 }
 
 async function devolverPedidoAluguer(id) {
     const ok = await adminConfirmar(
-        "Devolução",
-        "Confirmar que a peça foi devolvida à escola? A peça voltará a ficar disponível para aluguer.",
+        "Return item",
+        "Confirm that the item has been returned to the school? It will become available for rental again.",
     );
     if (!ok) return;
     try {
         const response = await fetchComToken(`${API_INVENTARIO}/aluguer/${id}/devolver`, { method: "PUT" });
         if (response.ok) {
-            adminNotificar("Devolução registada", "Aluguer concluído. A peça está novamente disponível.", "success");
+            adminNotificar("Return recorded", "Rental completed. The item is available again.", "success");
             carregarAtribuicoesAluguer();
         } else {
-            adminNotificar("Erro", await response.text(), "error");
+            adminNotificar("Error", await response.text(), "error");
         }
     } catch (e) {
-        adminNotificar("Erro", "Erro de ligação ao registar a devolução.", "error");
+        adminNotificar("Error", "Connection error while recording the return.", "error");
     }
 }
 
@@ -3157,7 +3266,7 @@ async function carregarAtribuicoes() {
         tbody.innerHTML = "";
 
         if (aulasPendentes.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted">Não há pedidos pendentes de momento.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted">There are no pending requests at this time.</td></tr>`;
             return;
         }
 
@@ -3166,8 +3275,8 @@ async function carregarAtribuicoes() {
             const nomeAluno = aula.encEducacao ? `${aula.encEducacao.nomeAluno} ${aula.encEducacao.apelidoAluno || ''}` : `ID Aluno: ${aula.idEncEducacao}`;
             const dataCoaching = formatarDataHoraCoachingAdmin(aula);
             const nomeDocente = aula.docente ? `${aula.docente.nome} ${aula.docente.apelido || ''}` : `ID Docente: ${aula.idDocente}`;
-            const nomeFormato = aula.tipoAula ? aula.tipoAula.descricao : `Cód Formato: ${aula.cod_tipoaula}`;
-            const nomeEstudioPref = aula.estudio ? `Estúdio ${aula.estudio.idEstudio}` : "Sem preferência";
+            const nomeFormato = aula.tipoAula ? aula.tipoAula.descricao : `Format Code: ${aula.cod_tipoaula}`;
+            const nomeEstudioPref = aula.estudio ? `Studio ${aula.estudio.idEstudio}` : "No preference";
 
             // Construir o Dropdown de Estúdios (Pré-selecionando o preferido)
             let opcoesEstudios = `<option value="">Escolha um estúdio...</option>`;
@@ -3217,7 +3326,7 @@ async function processarAula(idAulaPrivada, novoEstado) {
     if (novoEstado === 'Agendada') {
         const selectElement = document.getElementById(`select-estudio-${idAulaPrivada}`);
         if (!selectElement.value) {
-            alert("Mestre, precisa de escolher um estúdio definitivo antes de aprovar!");
+            alert("You must select a final studio before approving!");
             return;
         }
         idEstudioEscolhido = parseInt(selectElement.value);
@@ -3261,10 +3370,10 @@ async function processarAula(idAulaPrivada, novoEstado) {
 
         if (response.ok) {
             // Um pequeno feedback visual de sucesso
-            alert(novoEstado === 'Agendada' ? "Aula Aprovada e Agendada com sucesso!" : "Aula Rejeitada/Cancelada.");
+            alert(novoEstado === 'Agendada' ? "Class approved and scheduled successfully!" : "Class rejected/cancelled.");
             carregarAtribuicoes(); // Recarrega a tabela (a aula aprovada vai desaparecer da lista de pendentes)
         } else {
-            alert("Erro ao processar a aula: " + await response.text());
+            alert("Error processing the class: " + await response.text());
         }
 
     } catch (error) {
@@ -3295,7 +3404,7 @@ async function carregarFaturacaoCoaching() {
         tbody.innerHTML = "";
 
         if (aulasParaFaturar.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted">Não há aulas prontas para faturação.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted">There are no classes ready for invoicing.</td></tr>`;
             return;
         }
 
@@ -3311,8 +3420,8 @@ async function carregarFaturacaoCoaching() {
             if (aula.estado === "Concluída" || aula.estado === "Concluida") {
                 // AULA ACABOU: Aguarda confirmação do Encarregado
                 badgeEstado = `
-                    <span style="display: inline-block; padding: 5px 10px; background-color: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; font-weight: bold; font-size: 0.85rem; border-radius: 50px; text-transform: uppercase;">Aguardando Confirmação</span>
-                    <br><small class="text-muted" style="font-size: 0.75rem; margin-top: 4px; display: inline-block;">(Estado Real: <b>${aula.estado}</b>)</small>
+                    <span style="display: inline-block; padding: 5px 10px; background-color: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; font-weight: bold; font-size: 0.85rem; border-radius: 50px; text-transform: uppercase;">Awaiting Confirmation</span>
+                    <br><small class="text-muted" style="font-size: 0.75rem; margin-top: 4px; display: inline-block;">(Actual Status: <b>${translateAdminDisplayValue(aula.estado)}</b>)</small>
                 `;
                 
                 botaoAcao = `<button style="min-width: 140px; height: 40px; background-color: #f3f4f6; color: #9ca3af; border: 1px solid #e5e7eb; border-radius: 5px; cursor: not-allowed;" disabled title="Aguarde que a presença seja confirmada">Validar Fatura</button>`;
@@ -3321,7 +3430,7 @@ async function carregarFaturacaoCoaching() {
                 // CONFIRMADA: Pronta a faturar!
                 badgeEstado = `
                     <span style="display: inline-block; padding: 5px 10px; background-color: #dcfce7; color: #059669; font-weight: bold; font-size: 0.85rem; border-radius: 50px; text-transform: uppercase;">Pronta a Faturar</span>
-                    <br><small class="text-muted" style="font-size: 0.75rem; margin-top: 4px; display: inline-block;">(Estado Real: <b>${aula.estado}</b>)</small>
+                    <br><small class="text-muted" style="font-size: 0.75rem; margin-top: 4px; display: inline-block;">(Actual Status: <b>${translateAdminDisplayValue(aula.estado)}</b>)</small>
                 `;
                 
                 botaoAcao = `<button class="btn btn-dark" style="min-width: 140px; height: 40px;" onclick="faturarAula(${aula.idAulaPrivada}, ${aula.idEncEducacao}, ${valorFaturar})">Validar Fatura</button>`;
@@ -3344,7 +3453,7 @@ async function carregarFaturacaoCoaching() {
 }
 
 async function faturarAula(idAulaPrivada, idEncEducacao, valorFinal) {
-    if (!confirm(`Deseja converter esta aula em fatura de ${valorFinal}€?`)) return;
+    if (!confirm(`Do you want to convert this class into an invoice for €${valorFinal}?`)) return;
 
     try {
         // 1. Regista o pagamento (Contabilidade)
@@ -3361,11 +3470,11 @@ async function faturarAula(idAulaPrivada, idEncEducacao, valorFinal) {
             body: JSON.stringify({ estado: "Paga" })
         });
 
-        alert("Fatura Validada! O registo foi enviado para o histórico financeiro.");
+        alert("Invoice validated! The record was added to the financial history.");
         carregarFaturacaoCoaching(); // Atualiza a tabela
 
     } catch (error) {
-        alert("Erro no processo de faturação.");
+        alert("Error during invoicing.");
     }
 }
 
@@ -3413,7 +3522,7 @@ async function carregarFigurinos() {
 
         if (lista.length === 0) {
             console.log("PASSO 6: A lista está vazia, a mostrar mensagem de sem dados.");
-            tbody.innerHTML = `<tr><td colspan="13" class="text-center text-muted">Nenhum figurino encontrado.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="13" class="text-center text-muted">No costumes found.</td></tr>`;
             return;
         }
 
@@ -3450,12 +3559,12 @@ async function carregarFigurinos() {
                 <tr>
                     <td>${item.id}</td>
                     <td><strong>${item.descricao}</strong></td>
-                    <td>${item.estado}</td>
+                    <td>${translateAdminDisplayValue(item.estado)}</td>
                     <td>${item.tamanho}</td> 
                     <td>${item.precoAluguer} €</td>
-                    <td class="fw-bold ${corDisponibilidade}">${item.disponibilidade}</td>
+                    <td class="fw-bold ${corDisponibilidade}">${translateAdminDisplayValue(item.disponibilidade)}</td>
                     <td>${imgTag}</td>
-                    <td>${item.categoria}</td>
+                    <td>${translateAdminDisplayValue(item.categoria)}</td>
                     <td>${item.telefone}</td>
                     <td>${nomeDonoAluno}</td>
                     <td>${nomeDonoDocente}</td>
@@ -3502,7 +3611,7 @@ function mudarTipoDono() {
     const tipo = document.getElementById("tipo_dono").value;
     const selectFinal = document.getElementById("id_dono_final");
 
-    selectFinal.innerHTML = `<option value="">Selecione o Proprietário...</option>`;
+    selectFinal.innerHTML = `<option value="">Select the owner...</option>`;
 
     if (tipo === "") {
         selectFinal.disabled = true;
@@ -3597,10 +3706,10 @@ async function guardarArtefacto(event) {
         });
 
         if (response.ok) {
-            alert("Artigo guardado com sucesso!");
+            alert("Item saved successfully!");
             window.location.href = "../inventario/inventario_todos.html"; // Redireciona
         } else {
-            alert("Erro ao guardar: " + await response.text());
+            alert("Error saving: " + await response.text());
         }
     } catch (error) {
         console.error("Erro no fetch guardar:", error);
@@ -3691,7 +3800,7 @@ async function carregarAcessorios() {
         tbody.innerHTML = "";
 
         if (lista.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="13" class="text-center text-muted">Nenhum acessório encontrado.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="13" class="text-center text-muted">No accessories found.</td></tr>`;
             return;
         }
 
@@ -3732,12 +3841,12 @@ async function carregarAcessorios() {
                 <tr>
                     <td>${item.id}</td>
                     <td><strong>${item.descricao}</strong></td>
-                    <td>${item.estado}</td>
+                    <td>${translateAdminDisplayValue(item.estado)}</td>
                     <td>${item.tamanho}</td> 
                     <td>${item.precoAluguer} €</td>
-                    <td class="fw-bold ${corDisponibilidade}">${item.disponibilidade}</td>
+                    <td class="fw-bold ${corDisponibilidade}">${translateAdminDisplayValue(item.disponibilidade)}</td>
                     <td>${imgTag}</td>
-                    <td>${item.categoria}</td>
+                    <td>${translateAdminDisplayValue(item.categoria)}</td>
                     <td>${item.telefone}</td>
                     <td>${nomeDonoAluno}</td>
                     <td>${nomeDonoDocente}</td>
@@ -3791,7 +3900,7 @@ async function carregarCenarios() {
         tbody.innerHTML = "";
 
         if (lista.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="13" class="text-center text-muted">Nenhum cenário encontrado no inventário.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="13" class="text-center text-muted">No sets found in the inventory.</td></tr>`;
             return;
         }
 
@@ -3832,12 +3941,12 @@ async function carregarCenarios() {
                 <tr>
                     <td>${item.id}</td>
                     <td><strong>${item.descricao}</strong></td>
-                    <td>${item.estado}</td>
+                    <td>${translateAdminDisplayValue(item.estado)}</td>
                     <td>${item.tamanho}</td> 
                     <td>${item.precoAluguer} €</td>
-                    <td class="fw-bold ${corDisponibilidade}">${item.disponibilidade}</td>
+                    <td class="fw-bold ${corDisponibilidade}">${translateAdminDisplayValue(item.disponibilidade)}</td>
                     <td>${imgTag}</td>
-                    <td>${item.categoria}</td>
+                    <td>${translateAdminDisplayValue(item.categoria)}</td>
                     <td>${item.telefone}</td>
                     <td>${nomeDonoAluno}</td>
                     <td>${nomeDonoDocente}</td>
@@ -3890,7 +3999,7 @@ async function carregarTodos() {
         tbody.innerHTML = "";
 
         if (lista.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="12" class="text-center text-muted">Nenhum artigo encontrado no inventário da escola.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="12" class="text-center text-muted">No items found in the school inventory.</td></tr>`;
             return;
         }
 
@@ -3932,12 +4041,12 @@ async function carregarTodos() {
                 <tr>
                     <td>${item.id}</td>
                     <td><strong>${item.descricao}</strong></td>
-                    <td>${item.estado}</td>
+                    <td>${translateAdminDisplayValue(item.estado)}</td>
                     <td>${item.tamanho}</td> 
                     <td>${item.precoAluguer} €</td>
-                    <td class="fw-bold ${corDisponibilidade}">${item.disponibilidade}</td>
+                    <td class="fw-bold ${corDisponibilidade}">${translateAdminDisplayValue(item.disponibilidade)}</td>
                     <td>${imgTag}</td>
-                    <td>${item.categoria}</td>
+                    <td>${translateAdminDisplayValue(item.categoria)}</td>
                     <td>${item.telefone}</td>
                     <td>${nomeDonoAluno}</td>
                     <td>${nomeDonoDocente}</td>
@@ -3952,7 +4061,7 @@ async function carregarTodos() {
 
 // --- 6. ELIMINAR ARTEFACTO ---
 async function eliminarArtefacto(id) {
-    if (!confirm("Tem a certeza que deseja eliminar esta peça do inventário? Esta ação não pode ser desfeita!")) return;
+    if (!confirm("Are you sure you want to delete this inventory item? This action cannot be undone!")) return;
     
     try {
         const response = await fetchComToken(`${API_INVENTARIO}/itens/${id}`, { 
@@ -3960,7 +4069,7 @@ async function eliminarArtefacto(id) {
         });
         
         if (response.ok) {
-            alert("Peça eliminada com sucesso!");
+            alert("Item deleted successfully!");
             
             // O JavaScript descobre em que página estás e atualiza a tabela correta automaticamente!
             if (document.querySelector("#tabela-figurinos")) {
@@ -3975,7 +4084,7 @@ async function eliminarArtefacto(id) {
                 location.reload(); // Redundância de segurança
             }
         } else {
-            alert("Erro ao eliminar a peça: " + await response.text());
+            alert("Error deleting the item: " + await response.text());
         }
     } catch (error) {
         console.error("Erro no fetch eliminar artefacto:", error);
@@ -4006,7 +4115,7 @@ async function iniciarPagamentos() {
     } catch (e) {
         const tbody = document.getElementById("tabela-pagamentos-body");
         if (tbody) tbody.innerHTML =
-            `<tr><td colspan="6" class="text-center text-danger">Erro ao carregar pagamentos.</td></tr>`;
+            `<tr><td colspan="6" class="text-center text-danger">Error loading payments.</td></tr>`;
     }
 }
 
@@ -4022,7 +4131,7 @@ function atualizarStats() {
     document.getElementById("stat-art").textContent   = `${a}€`;
     document.getElementById("stat-coa").textContent   = `${c}€`;
     document.getElementById("stat-men-sub").textContent =
-        `${doMes.filter(p=>p.tipoPagamento===1).length} registos`;
+        `${doMes.filter(p=>p.tipoPagamento===1).length} records`;
 }
 
 function aplicarFiltros() {
@@ -4041,19 +4150,19 @@ function renderTabela(lista) {
     const tbody = document.getElementById("tabela-pagamentos-body");
     if (!tbody) return;
     document.getElementById("tabela-count").textContent =
-        `${lista.length} registo${lista.length!==1?"s":""}`;
+        `${lista.length} record${lista.length!==1?"s":""}`;
 
     if (lista.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted">Nenhum pagamento encontrado.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted">No payments found.</td></tr>`;
         return;
     }
 
-    const TIPO_NOMES = { 1: "Mensalidade", 2: "Artefacto", 3: "Coaching" };
+    const TIPO_NOMES = { 1: "Membership Fee", 2: "Item", 3: "Coaching" };
     const badgeCor   = { 1: "badge-outline-primary", 2: "badge-outline-warning", 3: "badge-outline-success" };
 
     tbody.innerHTML = "";
     lista.forEach(p => {
-        const tipo    = TIPO_NOMES[p.tipoPagamento] || "Outro";
+        const tipo    = TIPO_NOMES[p.tipoPagamento] || "Other";
         const cor     = badgeCor[p.tipoPagamento] || "badge-secondary";
         const dataFmt = p.data ? p.data.split("-").reverse().join("/") : "—";
         tbody.innerHTML += `
@@ -4072,18 +4181,18 @@ function renderTabela(lista) {
 }
 
 async function eliminarPagamento(id) {
-    if (!confirm("Tem a certeza que deseja eliminar este pagamento?")) return;
+    if (!confirm("Are you sure you want to delete this payment?")) return;
     try {
         const res = await fetchComToken(`${API_PAGAMENTOS}/eliminar/${id}`, { method: "DELETE" });
         if (!res.ok) throw new Error();
-        alert("Pagamento eliminado!");
+        alert("Payment deleted!");
         iniciarPagamentos();
-    } catch { alert("Erro ao eliminar."); }
+    } catch { alert("Error deleting."); }
 }
 
 function exportarCSV() {
     const rows = document.querySelectorAll("#tabela-pagamentos tbody tr");
-    let csv = "ID;Tipo;Encarregado;Valor;Data\n";
+    let csv = "ID;Type;Parent/Guardian;Amount;Date\n";
     rows.forEach(row => {
         const cells = row.querySelectorAll("td");
         if (cells.length < 5) return;
@@ -4092,7 +4201,7 @@ function exportarCSV() {
     const blob = new Blob(["\uFEFF"+csv], { type:"text/csv;charset=utf-8;" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `faturacao_${document.getElementById("filtro-mes").value||"todos"}.csv`;
+    a.download = `invoicing_${document.getElementById("filtro-mes").value||"all"}.csv`;
     a.click();
 }
 
@@ -4102,11 +4211,11 @@ async function carregarEncarregadosSelect() {
     try {
         const response = await fetchComToken(`${API_URL}/alunos`);
         const lista = await response.json();
-        select.innerHTML = '<option value="">Selecione um Encarregado</option>';
+        select.innerHTML = '<option value="">Select a parent/guardian</option>';
         lista.forEach(enc => {
             const option = document.createElement("option");
             option.value = enc.idEncEducacao;
-            option.textContent = `${enc.nomeEncEducacao || ""} ${enc.apelidoEncEducacao || ""} (Aluno: ${enc.nomeAluno || "N/A"}) - ID: ${enc.idEncEducacao}`;
+            option.textContent = `${enc.nomeEncEducacao || ""} ${enc.apelidoEncEducacao || ""} (Student: ${enc.nomeAluno || "N/A"}) - ID: ${enc.idEncEducacao}`;
             select.appendChild(option);
         });
     } catch (error) {
@@ -4116,7 +4225,7 @@ async function carregarEncarregadosSelect() {
 
 async function editarPagamento(id) {
     const titulo = document.getElementById("form-titulo");
-    if (titulo) titulo.innerHTML = "<b>Editar Pagamento</b>";
+    if (titulo) titulo.innerHTML = "<b>Edit Payment</b>";
     try {
         await carregarEncarregadosSelect();
         const response = await fetchComToken(`${API_PAGAMENTOS}/${id}`);
@@ -4126,7 +4235,7 @@ async function editarPagamento(id) {
         document.getElementById("valor").value           = p.valor || "";
         document.getElementById("data_pagamento").value  = p.data || "";
         document.getElementById("id_enceducacao").value  = p.idEncEducacao || "";
-    } catch (error) { alert("Erro ao carregar dados do pagamento."); }
+    } catch (error) { alert("Error loading payment data."); }
 }
 
 async function guardarPagamento(event) {
@@ -4147,10 +4256,10 @@ async function guardarPagamento(event) {
             body: JSON.stringify(payload)
         });
         if (response.ok) {
-            alert("Pagamento guardado!");
+            alert("Payment saved!");
             window.location.href = "../faturacao/faturacao_validacaofaturacao.html";
-        } else { alert("Erro ao guardar."); }
-    } catch (error) { alert("Erro de ligação."); }
+        } else { alert("Error saving."); }
+    } catch (error) { alert("Connection error."); }
 }
 
 //#endregion
