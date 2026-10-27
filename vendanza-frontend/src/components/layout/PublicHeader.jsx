@@ -1,9 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
-const INSCRICAO_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLScRY5Ez7yUfzH5bIby9lK8WMAAnkCOvOZbZnzPY5E0u6HG1PQ/viewform';
-
 const SLIDES = [
   '/imagens/Fundo1.jpg',
   '/imagens/Fundo2.jpg',
@@ -88,9 +85,9 @@ export default function PublicHeader({ hero = false, heroTitle, heroSubtitle, ch
                 <a href="#">PROJECTS</a>
               </li>
               <li>
-                <a href={INSCRICAO_URL} target="_blank" rel="noreferrer">
+                <Link to="/">
                   REGISTRATION
-                </a>
+                </Link>
               </li>
               <li>
                 <a href="#">CONTACT</a>

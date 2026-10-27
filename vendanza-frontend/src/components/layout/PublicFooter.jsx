@@ -1,8 +1,5 @@
 import { Link } from 'react-router-dom';
 
-const INSCRICAO_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLScRY5Ez7yUfzH5bIby9lK8WMAAnkCOvOZbZnzPY5E0u6HG1PQ/viewform';
-
 export default function PublicFooter() {
   return (
     <footer className="main-footer">
@@ -62,9 +59,9 @@ export default function PublicFooter() {
         <div className="footer-col footer-col-contacts">
           <div className="footer-menu-group">
             <h3>
-              <a href={INSCRICAO_URL} target="_blank" rel="noreferrer">
+              <Link to="/">
                 REGISTRATION
-              </a>
+              </Link>
             </h3>
             <h3>
               <a href="#">Contacts</a>
