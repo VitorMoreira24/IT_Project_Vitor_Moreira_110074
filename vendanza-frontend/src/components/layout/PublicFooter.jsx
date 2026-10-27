@@ -13,47 +13,47 @@ export default function PublicFooter() {
             alt="Registered Royal Academy of Dance Teacher"
             className="rad-logo"
           />
-          <h4 className="footer-school-name">Ent'Artes®</h4>
+          <h4 className="footer-school-name">Ent'Art®</h4>
           <p className="footer-certification">
-            Escola certificada pela Royal Academy of Dance
+            School certified by the Royal Academy of Dance
             <br />
-            com o nº de registo 24116
+            with registration number 24116
           </p>
         </div>
 
         <div className="footer-col footer-col-links">
           <div className="footer-menu-group">
             <h3>
-              <Link to="/escola">A Escola</Link>
+              <Link to="/escola">The School</Link>
             </h3>
             <ul className="footer-list">
               <li>
-                <a href="#">Modalidades</a>
+                <a href="#">Modalities</a>
               </li>
               <li>
-                <a href="#">Corpo Docente</a>
+                <a href="#">Faculty</a>
               </li>
               <li>
-                <a href="#">A nossa História</a>
+                <a href="#">Our History</a>
               </li>
             </ul>
           </div>
           <div className="footer-menu-group">
             <h3>
-              <a href="#">Projetos</a>
+              <a href="#">Projects</a>
             </h3>
             <ul className="footer-list">
               <li>
-                <a href="#">Plataforma Ent'artes</a>
+                <a href="#">Plataform Ent'Art</a>
               </li>
               <li>
                 <a href="#">Motus Dance Project</a>
               </li>
               <li>
-                <a href="#">Soma das Artes</a>
+                <a href="#">Sum of the Arts</a>
               </li>
               <li>
-                <a href="#">Ent'Artes Studio Training</a>
+                <a href="#">Ent'Art Studio Training</a>
               </li>
             </ul>
           </div>
@@ -63,11 +63,11 @@ export default function PublicFooter() {
           <div className="footer-menu-group">
             <h3>
               <a href={INSCRICAO_URL} target="_blank" rel="noreferrer">
-                INSCRIÇÃO
+                REGISTRATION
               </a>
             </h3>
             <h3>
-              <a href="#">Contactos</a>
+              <a href="#">Contacts</a>
             </h3>
           </div>
           <div className="contact-item">
@@ -83,11 +83,11 @@ export default function PublicFooter() {
             <p>
               (+351) 964 693 247
               <br />
-              <span className="phone-call-desc">(Chamada Rede Móvel Nacional PT)</span>
+              <span className="phone-call-desc">(National Mobile Network Call PT)</span>
             </p>
           </div>
           <div className="contact-item">
-            <p>geral@entartes.pt</p>
+            <p>geral@entart.pt</p>
           </div>
           <div className="footer-social-custom">
             <a

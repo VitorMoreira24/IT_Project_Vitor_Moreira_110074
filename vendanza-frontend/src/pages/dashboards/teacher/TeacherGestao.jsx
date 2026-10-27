@@ -31,7 +31,7 @@ export default function TeacherGestao() {
       const aulasPriv = await fetchTeacherPrivateLessons(teacherId);
       setPrivadas(aulasPriv);
     } catch (e) {
-      console.error('Erro gestão professor:', e);
+      console.error('Error teacher management:', e);
     } finally {
       setLoading(false);
     }
@@ -48,8 +48,8 @@ export default function TeacherGestao() {
 
   const handleUpdate = async (id, novoEstado) => {
     const ok = await confirm({
-      title: 'Confirmar alteração',
-      message: `Tem a certeza que deseja marcar esta aula como "${novoEstado}"?`,
+      title: 'Confirm change',
+      message: `Are you sure you want to mark this lesson as "${novoEstado}"?`,
     });
     if (!ok) return;
 
@@ -57,15 +57,15 @@ export default function TeacherGestao() {
     try {
       await updatePrivateLessonState(id, novoEstado);
       await notify({
-        title: 'Sucesso',
-        message: `Aula atualizada para ${novoEstado}!`,
+        title: 'Success',
+        message: `Lesson updated to ${novoEstado}!`,
         variant: 'success',
       });
       await load();
     } catch {
       await notify({
-        title: 'Erro',
-        message: 'Erro ao atualizar o estado da aula.',
+        title: 'Error',
+        message: 'Error updating lesson state.',
         variant: 'error',
       });
     } finally {
@@ -75,15 +75,15 @@ export default function TeacherGestao() {
 
   const handleReject = async (id) => {
     const justificacao = await prompt({
-      title: 'Rejeitar pedido',
-      message: 'Indique o motivo para não aceitar este pedido:',
-      placeholder: 'Motivo da rejeição...',
+      title: 'Reject Request',
+      message: 'Indicate the reason for not accepting this request:',
+      placeholder: 'Reason for rejection...',
     });
     if (justificacao === null) return;
 
     await notify({
-      title: 'Rejeição registada',
-      message: `A Direção será notificada com o motivo: "${justificacao}" para gerir o cancelamento.`,
+      title: 'Rejection Registered',
+      message: `The Administration will be notified with the reason: "${justificacao}" to manage the cancellation.`,
       variant: 'info',
     });
     await handleUpdate(id, 'Rejeitada');
@@ -94,27 +94,27 @@ export default function TeacherGestao() {
       <LoadingOverlay visible={loading || processing} />
       <div className="card">
         <h2 style={{ color: '#1e293b', borderBottom: '1px solid #e2e8f0', paddingBottom: 15 }}>
-          Gestão de Pedidos
+          Order Management
         </h2>
         <p style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: 20 }}>
-          Analise e responda aos novos pedidos de aulas privadas.
+          Analyze and respond to new private lesson requests.
         </p>
 
         <div className="custom-table-wrapper">
           <table className="clean-table">
             <thead>
               <tr>
-                <th>Data / Hora</th>
-                <th>Detalhes</th>
-                <th>Estado</th>
-                <th>Ações</th>
+                <th>Date / Time</th>
+                <th>Details</th>
+                <th>Status</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               {pedidos.length === 0 && (
                 <tr>
                   <td colSpan={4} style={{ textAlign: 'center' }}>
-                    Sem novos pedidos de momento.
+                    No new orders at the moment.
                   </td>
                 </tr>
               )}
@@ -128,13 +128,13 @@ export default function TeacherGestao() {
                     </span>
                   </td>
                   <td>
-                    Privada (Tipo: {aula.cod_tipoaula}) <br />
+                    Private (Type: {aula.cod_tipoaula}) <br />
                     <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
-                      Aluno: {studentName(aula)}
+                      Student: {studentName(aula)}
                     </span>
                   </td>
                   <td>
-                    <span className="badge-orange">Por Analisar</span>
+                    <span className="badge-orange">To Be Analyzed</span>
                   </td>
                   <td>
                     <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
@@ -144,7 +144,7 @@ export default function TeacherGestao() {
                         style={{ padding: '6px 12px', fontSize: '0.8rem' }}
                         onClick={() => handleUpdate(aula.idAulaPrivada, 'Aguardar Direcao')}
                       >
-                        ✓ Aceitar
+                        ✓ Accept
                       </button>
                       <button
                         type="button"
@@ -157,7 +157,7 @@ export default function TeacherGestao() {
                         }}
                         onClick={() => handleReject(aula.idAulaPrivada)}
                       >
-                        ❌ Rejeitar
+                        ❌ Reject
                       </button>
                     </div>
                   </td>

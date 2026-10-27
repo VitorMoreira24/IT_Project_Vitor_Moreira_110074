@@ -1,12 +1,12 @@
 export const MAP_CONFIGS_BASE = [
-  { id: 'all', title: 'Mapa Geral', sub: 'Todas as modalidades' },
-  { id: 'ballet', title: 'Mapa de Ballet', sub: 'RAD / Vaganova' },
-  { id: 'contemporaneo', title: 'Mapa de Contemporâneo', sub: 'DC / Modern Jazz' },
-  { id: 'acrodance', title: 'Mapa de Acrodance', sub: 'Ginástica e Dança' },
-  { id: 'urbanas', title: 'Mapa de Urbanas', sub: 'Hip Hop / Commercial' },
-  { id: 'jazz', title: 'Mapa de Jazz', sub: 'Jazz Dance / Musical' },
-  { id: 'intensivo', title: 'Regime Intensivo', sub: 'Turmas de Competição e Pré-Profissionais' },
-  { id: 'adultos', title: 'Mapa de Adultos', sub: 'Aulas para maiores de 18 anos' },
+  { id: 'all', title: 'General Map', sub: 'All modalities' },
+  { id: 'ballet', title: 'Ballet Map', sub: 'RAD / Vaganova' },
+  { id: 'contemporaneo', title: 'Contemporâneo Map', sub: 'DC / Modern Jazz' },
+  { id: 'acrodance', title: 'Acrodance Map', sub: 'Gymnastics and Dance' },
+  { id: 'urbanas', title: 'Urbanas Map', sub: 'Hip Hop / Commercial' },
+  { id: 'jazz', title: 'Jazz Map', sub: 'Jazz Dance / Musical' },
+  { id: 'intensivo', title: 'Intensive Program', sub: 'Competition and Pre-Professional Classes' },
+  { id: 'adultos', title: 'Adults Map', sub: 'Classes for those over 18' },
 ];
 
 const MODALITY_KEYWORDS = {
@@ -50,7 +50,7 @@ export function buildScheduleMapOptions(inscricoes) {
       options.push({
         id: filterId,
         title: desc,
-        sub: 'Horário desta modalidade',
+        sub: 'Schedule for this activity',
       });
     }
   });

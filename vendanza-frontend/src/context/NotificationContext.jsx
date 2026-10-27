@@ -16,7 +16,7 @@ export function NotificationProvider({ children }) {
   const [promptState, setPromptState] = useState(null);
 
   const notify = useCallback(
-    ({ message, title = 'Aviso', variant = 'info' }) =>
+    ({ message, title = 'Notice', variant = 'info' }) =>
       new Promise((resolve) => {
         setAlertState({ message, title, variant, resolve });
       }),
@@ -26,9 +26,9 @@ export function NotificationProvider({ children }) {
   const confirm = useCallback(
     ({
       message,
-      title = 'Confirmar',
-      confirmLabel = 'Confirmar',
-      cancelLabel = 'Cancelar',
+      title = 'Confirm',
+      confirmLabel = 'Confirm',
+      cancelLabel = 'Cancel',
       danger = false,
     }) =>
       new Promise((resolve) => {
@@ -38,7 +38,7 @@ export function NotificationProvider({ children }) {
   );
 
   const prompt = useCallback(
-    ({ message, title = 'Indique o motivo', placeholder = '', required = true }) =>
+    ({ message, title = 'Indicate the reason', placeholder = '', required = true }) =>
       new Promise((resolve) => {
         setPromptState({ message, title, placeholder, required, value: '', resolve });
       }),
@@ -170,7 +170,7 @@ export function NotificationProvider({ children }) {
                 style={{ flex: 1, background: 'white', color: '#64748b', border: '1px solid #cbd5e1', padding: 12 }}
                 onClick={() => closePrompt(null)}
               >
-                Cancelar
+                Cancel
               </button>
               <button
                 type="button"
@@ -182,7 +182,7 @@ export function NotificationProvider({ children }) {
                   closePrompt(trimmed || null);
                 }}
               >
-                Confirmar
+                Confirm
               </button>
             </div>
           </>

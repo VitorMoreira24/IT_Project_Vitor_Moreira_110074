@@ -16,45 +16,45 @@ function privateStatusBadge(aula) {
   if (estado === 'Aguardar Direcao') {
     return (
       <span className="status-badge status-pending" style={{ background: '#e0f2fe', color: '#0369a1' }}>
-        Aceite pelo Prof.
+        Accepted by the Prof.
       </span>
     );
   }
   if (estado === 'Falta') {
-    return <span className="status-badge status-absent">Falta</span>;
+    return <span className="status-badge status-absent">Lack</span>;
   }
   if (estado === 'Agendada') {
-    return <span className="status-badge status-scheduled">Agendada</span>;
+    return <span className="status-badge status-scheduled">Scheduled</span>;
   }
-  return <span className="status-badge status-pending">Pendente</span>;
+  return <span className="status-badge status-pending">Pending</span>;
 }
 
 function privateActionLabel(aula) {
   const { estado, dia, horaInicio } = aula;
   if (['Realizada', 'Concluída', 'Concluida'].includes(estado)) {
-    return <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 'bold' }}>Validar pela Direção</span>;
+    return <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 'bold' }}>Validate by the Direction</span>;
   }
   if (['Rejeitada', 'Cancelada'].includes(estado)) {
-    return <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 'bold' }}>Devolvido à Direção</span>;
+    return <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 'bold' }}>Returned to the Direction</span>;
   }
   if (estado === 'Aguardar Direcao') {
-    return <span style={{ color: '#0369a1', fontSize: '0.85rem', fontWeight: 'bold' }}>Aguardar Estúdio (Direção)</span>;
+    return <span style={{ color: '#0369a1', fontSize: '0.85rem', fontWeight: 'bold' }}>Awaiting Studio (Direction)</span>;
   }
   if (estado === 'Falta') {
-    return <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 'bold' }}>Fechado</span>;
+    return <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 'bold' }}>Closed</span>;
   }
   if (estado === 'Agendada') {
     const dataAula = new Date(`${dia}T${horaInicio}`);
     if (dataAula > new Date()) {
-      return <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 'bold' }}>Aguardar realização</span>;
+      return <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 'bold' }}>Awaiting Execution</span>;
     }
     return (
       <span style={{ color: '#f59e0b', fontSize: '0.85rem', fontWeight: 'bold' }}>
-        Aguardar registo de presença
+        Awaiting Attendance Record
       </span>
     );
   }
-  return <span style={{ color: '#f59e0b', fontSize: '0.85rem', fontWeight: 'bold' }}>Aguardar Admin (Estúdio)</span>;
+  return <span style={{ color: '#f59e0b', fontSize: '0.85rem', fontWeight: 'bold' }}>Waiting for Admin (Studio)</span>;
 }
 
 export default function TeacherHistory() {
@@ -97,7 +97,7 @@ export default function TeacherHistory() {
       <LoadingOverlay visible={loading} />
       <div className="card">
         <h2 style={{ color: '#1e293b', borderBottom: '1px solid #e2e8f0', paddingBottom: 15 }}>
-          Histórico de Aulas
+          History of Lessons
         </h2>
 
         <div
@@ -114,14 +114,14 @@ export default function TeacherHistory() {
             className={`inv-tab-btn${histTab === 'privadas' ? ' active' : ''}`}
             onClick={() => setHistTab('privadas')}
           >
-            Aulas Privadas
+            Private Lessons
           </button>
           <button
             type="button"
             className={`inv-tab-btn${histTab === 'regulares' ? ' active' : ''}`}
             onClick={() => setHistTab('regulares')}
           >
-            Aulas Regulares
+            Regular Lessons
           </button>
         </div>
 
@@ -130,18 +130,18 @@ export default function TeacherHistory() {
             <table className="clean-table">
               <thead>
                 <tr>
-                  <th>Data / Hora</th>
-                  <th>Tipo</th>
-                  <th>Preço</th>
-                  <th>Estado</th>
-                  <th>Ação</th>
+                  <th>Date / Time</th>
+                  <th>Type</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th>Action</th>
                 </tr>
               </thead>
               <tbody>
                 {historicoPrivadas.length === 0 && (
                   <tr>
                     <td colSpan={5} style={{ textAlign: 'center' }}>
-                      Ainda não tem histórico de aulas privadas em andamento.
+                      There is no history of ongoing private lessons yet.
                     </td>
                   </tr>
                 )}
@@ -154,7 +154,7 @@ export default function TeacherHistory() {
                         {aula.horaInicio} - {aula.horaFim}
                       </span>
                     </td>
-                    <td>Privada (Tipo: {aula.cod_tipoaula})</td>
+                    <td>Private (Type: {aula.cod_tipoaula})</td>
                     <td style={{ fontWeight: 'bold', color: 'var(--primary)' }}>
                       {aula.preco ? `${aula.preco}€` : 'N/A'}
                     </td>
@@ -172,17 +172,17 @@ export default function TeacherHistory() {
             <table className="clean-table">
               <thead>
                 <tr>
-                  <th>Dia</th>
-                  <th>Horário</th>
-                  <th>Modalidade</th>
-                  <th>Estúdio</th>
+                  <th>Day</th>
+                  <th>Time</th>
+                  <th>Mode</th>
+                  <th>Studio</th>
                 </tr>
               </thead>
               <tbody>
                 {regulares.length === 0 && (
                   <tr>
                     <td colSpan={4} style={{ textAlign: 'center' }}>
-                      Sem turmas regulares atribuídas.
+                      No regular classes assigned.
                     </td>
                   </tr>
                 )}
@@ -192,8 +192,8 @@ export default function TeacherHistory() {
                     <td style={{ color: '#64748b' }}>
                       {h.horaInicio.substring(0, 5)} - {h.horaFim.substring(0, 5)}
                     </td>
-                    <td>{h.modalidade ? h.modalidade.descricao : `Turma ID ${h.idModalidade}`}</td>
-                    <td>Estúdio {h.idEstudio}</td>
+                    <td>{h.modalidade ? h.modalidade.descricao : `Class ID ${h.idModalidade}`}</td>
+                    <td>Studio {h.idEstudio}</td>
                   </tr>
                 ))}
               </tbody>

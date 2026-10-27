@@ -9,17 +9,17 @@ import DashboardProfileModals from './DashboardProfileModals';
 import '../../../css/style.css';
 
 const GUARDIAN_MENU = [
-  { key: 'profile', label: '👤 O Meu Perfil' },
-  { key: 'students', label: '👧 Os Meus Educandos' },
-  { key: 'billing', label: '🧾 Faturação e Recibos' },
-  { key: 'settings', label: '⚙️ Configurações' },
+  { key: 'profile', label: '👤 My Profile' },
+  { key: 'students', label: '👧 My Students' },
+  { key: 'billing', label: '🧾 Billing and Invoices' },
+  { key: 'settings', label: '⚙️ Settings' },
 ];
 
 const TEACHER_MENU = [
-  { key: 'profile', label: '👤 O Meu Perfil' },
-  { key: 'classes', label: '👥 As Minhas Turmas' },
-  { key: 'billing', label: '🧾 Meus Recibos e Horas' },
-  { key: 'settings', label: '⚙️ Configurações' },
+  { key: 'profile', label: '👤 My Profile' },
+  { key: 'classes', label: '👥 My Classes' },
+  { key: 'billing', label: '🧾 My Invoices and Hours' },
+  { key: 'settings', label: '⚙️ Settings' },
 ];
 
 export default function DashboardLayout({ role, navItems, basePath, userType }) {
@@ -36,7 +36,7 @@ export default function DashboardLayout({ role, navItems, basePath, userType }) 
   useDashboardInit();
 
   const displayName =
-    profile.nome && profile.nome !== 'A carregar...'
+    profile.nome && profile.nome !== 'Loading...'
       ? profile.nome
       : user?.nome
         ? `${user.nome} ${user.apelido || ''}`.trim()
@@ -66,7 +66,7 @@ export default function DashboardLayout({ role, navItems, basePath, userType }) 
     <div className="app-dashboard">
       <header>
         <div className="logo">
-          <img src="/imagens/LOGOENTARTESESCOLADEDANARBRANCO.png" alt="Logótipo Ent'Artes" />
+          <img src="/imagens/LOGOENTARTESESCOLADEDANARBRANCO.png" alt="Logótipo Ent'Art" />
         </div>
         <nav style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           {navItems.map((item) => (
@@ -143,7 +143,7 @@ export default function DashboardLayout({ role, navItems, basePath, userType }) 
                   fontWeight: 600,
                 }}
               >
-                🚪 Sair da Conta
+                🚪 Sign Out
               </button>
             </div>
           </div>

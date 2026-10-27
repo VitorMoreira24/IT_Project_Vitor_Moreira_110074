@@ -74,7 +74,7 @@ export default function InventoryDetailModal({
                 fontSize: '1rem',
               }}
             >
-              Sem fotografia
+              No Photo
             </div>
           )}
         </div>
@@ -131,20 +131,20 @@ export default function InventoryDetailModal({
 
           <div style={{ background: '#f8fafc', borderRadius: 12, padding: '16px 18px', border: '1px solid #e2e8f0' }}>
             <p style={detailRow}>
-              <span style={detailLabel}>Tamanho: </span>
+              <span style={detailLabel}>Size: </span>
               {item.tamanho || 'N/A'}
             </p>
             <p style={detailRow}>
-              <span style={detailLabel}>Condição: </span>
-              {item.estado || 'Usado'}
+              <span style={detailLabel}>Condition: </span>
+              {item.estado || 'Used'}
             </p>
             <p style={detailRow}>
-              <span style={detailLabel}>Disponibilidade: </span>
+              <span style={detailLabel}>Availability: </span>
               {item.disponibilidade || '—'}
             </p>
             {item.telefone && item.telefone !== 'null' && (
               <p style={{ ...detailRow, marginBottom: 0 }}>
-                <span style={detailLabel}>Contacto: </span>
+                <span style={detailLabel}>Contact: </span>
                 {item.telefone}
               </p>
             )}
@@ -160,7 +160,7 @@ export default function InventoryDetailModal({
                 style={{ flex: 1, padding: 12, background: 'white', color: 'var(--primary)', border: '1px solid var(--primary)' }}
                 onClick={() => handleAction(onEdit)}
               >
-                Editar
+                Edit
               </button>
               <button
                 type="button"
@@ -171,7 +171,7 @@ export default function InventoryDetailModal({
                   onClose();
                 }}
               >
-                Apagar
+                Delete
               </button>
             </div>
             <div
@@ -220,7 +220,7 @@ export default function InventoryDetailModal({
                 style={{ width: '100%', padding: 12, background: '#e2e8f0', color: '#64748b', border: 'none', cursor: 'not-allowed' }}
                 disabled
               >
-                A minha peça
+                My Play
               </button>
             ) : (
               <button
@@ -229,12 +229,12 @@ export default function InventoryDetailModal({
                 style={{ width: '100%', padding: 12, background: 'white', color: '#10b981', border: '2px solid #10b981' }}
                 onClick={() => handleAction(onContact)}
               >
-                Contactar vendedor
+                Contact Seller
               </button>
             )}
             {userType === USER_TYPES.TEACHER && isEscola && (
               <p style={{ margin: 0, fontSize: '0.8rem', color: '#94a3b8', textAlign: 'center' }}>
-                Requisições da escola são feitas pelo encarregado de educação.
+                School requests are made by the educational supervisor.
               </p>
             )}
           </div>

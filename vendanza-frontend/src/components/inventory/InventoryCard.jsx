@@ -22,7 +22,7 @@ export default function InventoryCard({
   onViewDetails,
   rentedArtefactoIds,
 }) {
-  const isActive = item.disponibilidade === 'Disponível';
+  const isActive = item.disponibilidade === 'Available';
   const isEscola = isEscolaItem(item);
   const escolaRequestable = canRequestEscolaItem(item, rentedArtefactoIds);
   const isMe = item.idEncEducacao === myId || item.idDocente === myId || item.idDirecao === myId;
@@ -73,7 +73,7 @@ export default function InventoryCard({
               fontWeight: 'bold',
             }}
           >
-            Sem Foto
+            No Photo
           </div>
         )}
       </div>
@@ -109,7 +109,7 @@ export default function InventoryCard({
         </div>
         <div style={{ height: '3.2rem', overflow: 'hidden' }}>
           <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--secondary)' }}>{item.descricao}</h3>
-          <p style={{ margin: 0, fontSize: '0.85rem', color: '#94a3b8' }}>Tam: {item.tamanho || 'N/A'}</p>
+          <p style={{ margin: 0, fontSize: '0.85rem', color: '#94a3b8' }}>Size: {item.tamanho || 'N/A'}</p>
         </div>
         <div style={{ marginTop: 'auto' }}>
           <h4 style={{ margin: '10px 0 0', color: isEscola ? 'var(--primary)' : '#f59e0b' }}>{priceText}</h4>
@@ -125,7 +125,7 @@ export default function InventoryCard({
                 style={{ flex: 1, padding: 10, background: 'white', color: 'var(--primary)', border: '1px solid var(--primary)' }}
                 onClick={() => onEdit(item)}
               >
-                Editar
+                Edit
               </button>
               <button
                 type="button"
@@ -133,7 +133,7 @@ export default function InventoryCard({
                 style={{ flex: 1, padding: 10, background: 'white', color: '#ef4444', border: '1px solid #ef4444' }}
                 onClick={() => onDelete(item.id)}
               >
-                Apagar
+                Delete
               </button>
             </div>
             <div
@@ -180,7 +180,7 @@ export default function InventoryCard({
                 style={{ width: '100%', background: '#e2e8f0', color: '#64748b', border: 'none', cursor: 'not-allowed' }}
                 disabled
               >
-                A Minha Peça
+                My Play
               </button>
             ) : (
               <button
@@ -189,7 +189,7 @@ export default function InventoryCard({
                 style={{ width: '100%', background: 'white', color: '#10b981', border: '2px solid #10b981' }}
                 onClick={() => onContact(item)}
               >
-                Contactar
+                Contact
               </button>
             )}
           </div>

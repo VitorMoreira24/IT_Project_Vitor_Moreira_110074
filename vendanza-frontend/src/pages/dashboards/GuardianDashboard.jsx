@@ -21,7 +21,7 @@ export default function GuardianDashboard() {
       <Route
         element={
           <DashboardLayout
-            role="Encarregado de Educação"
+            role="Guardian / Person Responsible for a Student"
             navItems={NAV}
             basePath="/portal"
             userType={USER_TYPES.GUARDIAN}

@@ -10,7 +10,7 @@ export async function login(email, password) {
 
   if (!response.ok) {
     const erroTexto = await response.text();
-    throw new Error(erroTexto || 'Credenciais inválidas!');
+    throw new Error(erroTexto || 'Invalid credentials!');
   }
 
   const data = await response.json();
@@ -31,7 +31,7 @@ export async function recuperarPalavraPasse(email) {
   });
 
   if (!response.ok) {
-    throw new Error('Ocorreu um erro no servidor. Tente novamente.');
+    throw new Error('An error occurred on the server. Please try again.');
   }
 }
 

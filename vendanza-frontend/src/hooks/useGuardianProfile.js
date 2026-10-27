@@ -6,7 +6,7 @@ import { apiJson } from '../api/client';
 
 export function useGuardianProfile() {
   const { user } = useAuth();
-  const [profile, setProfile] = useState({ nome: 'A carregar...', telefone: '', nif: '', email: user?.email || '' });
+  const [profile, setProfile] = useState({ nome: 'Loading...', telefone: '', nif: '', email: user?.email || '' });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -26,7 +26,7 @@ export function useGuardianProfile() {
           email: user.email,
         });
       } catch (e) {
-        console.error('Erro ao carregar perfil:', e);
+        console.error('Error loading profile:', e);
       } finally {
         if (!cancelled) setLoading(false);
       }

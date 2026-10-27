@@ -8,7 +8,7 @@ export async function updateUserProfile(userId, payload) {
     body: JSON.stringify(payload),
   });
   if (!response.ok) {
-    throw new Error('Erro ao atualizar o perfil');
+    throw new Error('Error updating profile');
   }
   return response.json().catch(() => ({}));
 }

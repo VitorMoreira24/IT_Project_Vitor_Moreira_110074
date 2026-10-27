@@ -133,11 +133,11 @@ export default function GuardianInventory() {
   const handleSaveItem = async (e) => {
     e.preventDefault();
     if (!userId) {
-      await notify({ title: 'Sessão expirada', message: 'A sua sessão expirou.', variant: 'error' });
+      await notify({ title: 'Session expired', message: 'Your session has expired.', variant: 'error' });
       return;
     }
     if (form.telefone.length !== 9) {
-      await notify({ title: 'Aviso', message: 'O telemóvel deve ter 9 dígitos.', variant: 'warning' });
+      await notify({ title: 'Warning', message: 'The phone number must have 9 digits.', variant: 'warning' });
       return;
     }
 
@@ -145,8 +145,8 @@ export default function GuardianInventory() {
     if (form.imagemFile) {
       if (form.imagemFile.size > 2000000) {
         await notify({
-          title: 'Aviso',
-          message: 'Imagem demasiado grande (max 2MB).',
+          title: 'Warning',
+          message: 'Image too large (max 2MB).',
           variant: 'warning',
         });
         return;
@@ -154,8 +154,8 @@ export default function GuardianInventory() {
       imgBase64 = await fileToBase64(form.imagemFile);
     } else if (!editId) {
       await notify({
-        title: 'Aviso',
-        message: 'A fotografia é obrigatória para um novo anúncio.',
+        title: 'Warning',
+        message: 'The photo is required for a new listing.',
         variant: 'warning',
       });
       return;
@@ -179,14 +179,14 @@ export default function GuardianInventory() {
       if (editId) await updateInventoryItem(editId, payload);
       else await createInventoryItem(payload);
       await notify({
-        title: 'Sucesso',
-        message: editId ? 'Anúncio atualizado!' : 'Anúncio publicado!',
+        title: 'Success',
+        message: editId ? 'Listing updated!' : 'Listing published!',
         variant: 'success',
       });
       setItemModal(false);
       loadItems();
     } catch (err) {
-      await notify({ title: 'Erro', message: `Erro: ${err.message}`, variant: 'error' });
+      await notify({ title: 'Error', message: `Error: ${err.message}`, variant: 'error' });
     }
   };
 
@@ -198,7 +198,7 @@ export default function GuardianInventory() {
       });
       loadItems();
     } catch {
-      await notify({ title: 'Erro', message: 'Erro ao mudar estado.', variant: 'error' });
+      await notify({ title: 'Error', message: 'Error updating status.', variant: 'error' });
     }
   };
 
@@ -209,7 +209,7 @@ export default function GuardianInventory() {
       setDeleteId(null);
       loadItems();
     } catch {
-      await notify({ title: 'Erro', message: 'Erro ao apagar.', variant: 'error' });
+      await notify({ title: 'Error', message: 'Error deleting item.', variant: 'error' });
     }
   };
 
@@ -226,8 +226,8 @@ export default function GuardianInventory() {
     e.preventDefault();
     if (!rentDates.inicio || !rentDates.fim) {
       await notify({
-        title: 'Aviso',
-        message: 'Preencha as datas de início e fim.',
+        title: 'Warning',
+        message: 'Please fill in the start and end dates.',
         variant: 'warning',
       });
       return;
@@ -246,7 +246,7 @@ export default function GuardianInventory() {
       if (isGuardian) setTab('alugados');
       loadItems();
     } catch (err) {
-      await notify({ title: 'Erro', message: err.message || 'Erro ao enviar pedido.', variant: 'error' });
+      await notify({ title: 'Error', message: err.message || 'Error submitting request.', variant: 'error' });
     }
   };
 
@@ -260,17 +260,17 @@ export default function GuardianInventory() {
     <section className="section-view active">
       <LoadingOverlay visible={loading} />
       <div className="card">
-        <h2>Marketplace e Inventário</h2>
+        <h2>Marketplace and Inventory</h2>
         <p style={{ color: '#666', marginBottom: 20 }}>
-          Requisite peças da escola ou partilhe as suas com a comunidade.
+          Request items from the school or share your own with the community.
         </p>
 
         <div style={{ display: 'flex', gap: 15, marginBottom: 25, borderBottom: '2px solid #f1f5f9', paddingBottom: 20 }}>
           <button type="button" className={`inv-tab-btn${tab === 'todos' ? ' active' : ''}`} onClick={() => setTab('todos')}>
-            Ver Catálogo Geral
+            View General Catalog
           </button>
           <button type="button" className={`inv-tab-btn${tab === 'meus' ? ' active' : ''}`} onClick={() => setTab('meus')}>
-            As Minhas Peças
+            My Items
           </button>
           {isGuardian && (
             <button
@@ -278,7 +278,7 @@ export default function GuardianInventory() {
               className={`inv-tab-btn${tab === 'alugados' ? ' active' : ''}`}
               onClick={() => setTab('alugados')}
             >
-              Alugados
+              Rented Items
             </button>
           )}
         </div>
@@ -299,25 +299,25 @@ export default function GuardianInventory() {
               }}
             >
               <div style={{ flex: 1, minWidth: 150 }}>
-                <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b' }}>CATEGORIA</label>
+                <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b' }}>CATEGORY</label>
                 <select className="form-control" value={filterCategory} onChange={(e) => setFilterCategory(e.target.value)} style={{ width: '100%', padding: 10, marginTop: 8 }}>
-                  <option value="todos">Todas</option>
-                  <option value="Figurino">Figurinos</option>
-                  <option value="Acessório">Acessórios</option>
-                  <option value="Cenário">Cenários</option>
+                  <option value="todos">All</option>
+                  <option value="Figurino">Costumes</option>
+                  <option value="Acessório">Accessories</option>
+                  <option value="Cenário">Sets</option>
                 </select>
               </div>
               <div style={{ flex: 1, minWidth: 150 }}>
-                <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b' }}>ORIGEM</label>
+                <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b' }}>ORIGIN</label>
                 <select className="form-control" value={filterOrigin} onChange={(e) => setFilterOrigin(e.target.value)} style={{ width: '100%', padding: 10, marginTop: 8 }}>
-                  <option value="todos">Qualquer</option>
-                  <option value="escola">Escola</option>
-                  <option value="comunidade">Comunidade</option>
-                  <option value="gratis">Apenas Gratuitas</option>
+                  <option value="todos">Any</option>
+                  <option value="escola">School</option>
+                  <option value="comunidade">Community</option>
+                  <option value="gratis">Only Free</option>
                 </select>
               </div>
               <div style={{ flex: 1.5, minWidth: 250 }}>
-                <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b' }}>INTERVALO DE PREÇO (EUR)</label>
+                <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b' }}>PRICE INTERVAL (EUR)</label>
                 <div style={{ display: 'flex', gap: 10, marginTop: 8 }}>
                   <input type="number" placeholder="Min." min={0} value={filterPriceMin} onChange={(e) => setFilterPriceMin(e.target.value)} style={{ flex: 1, padding: 10, borderRadius: 8, border: '1px solid #cbd5e1' }} />
                   <span>-</span>
@@ -350,12 +350,12 @@ export default function GuardianInventory() {
         {tab === 'meus' && (
           <>
             <button type="button" className="btn-primary" style={{ marginBottom: 25, background: '#10b981', border: 'none', padding: '12px 24px' }} onClick={openNewItem}>
-              Publicar Nova Peça
+              Publish New Item
             </button>
             <div style={gridStyle}>
               {myItems.length === 0 ? (
                 <p style={{ color: '#666', gridColumn: '1 / -1', textAlign: 'center', padding: 30 }}>
-                  Ainda não publicou nenhuma peça.
+                  You have not published any items yet.
                 </p>
               ) : (
                 myItems.map((item) => (
@@ -402,44 +402,44 @@ export default function GuardianInventory() {
         <ModalCloseButton onClose={() => setItemModal(false)} />
         <h2 style={{ marginTop: 0, color: 'var(--secondary)' }}>{editId ? 'Editar Peça' : 'Publicar Peça'}</h2>
         <p style={{ color: '#666', fontSize: '0.9rem', marginBottom: 20 }}>
-          Preencha os detalhes do artigo para o Marketplace.
+          Fill in the item details for the Marketplace.
         </p>
         <form onSubmit={handleSaveItem}>
           <div className="form-group" style={{ marginBottom: 15 }}>
-            <label>Nome da Peça *</label>
+            <label>Name of the Item *</label>
             <input type="text" required value={form.descricao} onChange={(e) => setForm({ ...form, descricao: e.target.value })} style={{ width: '100%', padding: 10 }} />
           </div>
           <div style={{ display: 'flex', gap: 15, marginBottom: 15 }}>
             <div className="form-group" style={{ flex: 1 }}>
-              <label>Categoria *</label>
+              <label>Category *</label>
               <select required value={form.categoria} onChange={(e) => setForm({ ...form, categoria: e.target.value })} style={{ width: '100%', padding: 10 }}>
-                <option>Figurino</option>
-                <option>Acessório</option>
-                <option>Cenário</option>
+                <option>Costume</option>
+                <option>Accessory</option>
+                <option>Set Design</option>
               </select>
             </div>
             <div className="form-group" style={{ flex: 1 }}>
-              <label>Condição *</label>
+              <label>Condition *</label>
               <select required value={form.estado} onChange={(e) => setForm({ ...form, estado: e.target.value })} style={{ width: '100%', padding: 10 }}>
-                <option>Novo</option>
-                <option>Como Novo</option>
-                <option>Bom Estado</option>
-                <option>Usado</option>
+                <option>New</option>
+                <option>Like New</option>
+                <option>Good Condition</option>
+                <option>Used</option>
               </select>
             </div>
           </div>
           <div style={{ display: 'flex', gap: 15, marginBottom: 15 }}>
             <div className="form-group" style={{ flex: 1 }}>
-              <label>Tamanho *</label>
+              <label>Size *</label>
               <input type="text" required value={form.tamanho} onChange={(e) => setForm({ ...form, tamanho: e.target.value })} style={{ width: '100%', padding: 10 }} />
             </div>
             <div className="form-group" style={{ flex: 1 }}>
-              <label>Preço (EUR) *</label>
+              <label>Price (EUR) *</label>
               <input type="number" step="0.01" min={0} required value={form.precoAluguer} onChange={(e) => setForm({ ...form, precoAluguer: e.target.value })} style={{ width: '100%', padding: 10 }} />
             </div>
           </div>
           <div className="form-group" style={{ marginBottom: 15 }}>
-            <label>Telefone *</label>
+            <label>Phone *</label>
             <input type="text" maxLength={9} required value={form.telefone} onChange={(e) => setForm({ ...form, telefone: e.target.value.replace(/\D/g, '') })} style={{ width: '100%', padding: 10 }} />
           </div>
           <div className="form-group" style={{ marginBottom: 20 }}>
@@ -447,8 +447,8 @@ export default function GuardianInventory() {
             <input type="file" accept="image/*" required={!editId} onChange={(e) => setForm({ ...form, imagemFile: e.target.files?.[0] || null })} />
           </div>
           <div style={{ display: 'flex', gap: 10 }}>
-            <button type="button" className="btn-primary" style={{ width: '40%', background: 'white', color: '#64748b', border: '1px solid #cbd5e1' }} onClick={() => setItemModal(false)}>Cancelar</button>
-            <button type="submit" className="btn-primary" style={{ width: '60%' }}>Guardar</button>
+            <button type="button" className="btn-primary" style={{ width: '40%', background: 'white', color: '#64748b', border: '1px solid #cbd5e1' }} onClick={() => setItemModal(false)}>Cancel</button>
+            <button type="submit" className="btn-primary" style={{ width: '60%' }}>Save</button>
           </div>
         </form>
       </Modal>
@@ -456,10 +456,9 @@ export default function GuardianInventory() {
       <Modal open={Boolean(deleteId)} onClose={() => setDeleteId(null)} maxWidth={400}>
         <div style={{ textAlign: 'center' }}>
           <div style={{ fontSize: '3rem', marginBottom: 10 }}>🗑️</div>
-          <h2 style={{ color: '#ef4444', marginTop: 0 }}>Apagar Peça?</h2>
+          <h2 style={{ color: '#ef4444', marginTop: 0 }}>Delete Item?</h2>
           <p style={{ color: '#666', marginBottom: 25 }}>
-            Tem a certeza de que deseja apagar esta peça? Esta ação não pode ser desfeita e deixará de
-            aparecer no catálogo geral.
+            Are you sure you want to delete this item? This action cannot be undone and it will be removed from the general catalog.
           </p>
           <div style={{ display: 'flex', gap: 15, justifyContent: 'center' }}>
             <button
@@ -468,10 +467,10 @@ export default function GuardianInventory() {
               style={{ flex: 1, background: 'white', color: '#64748b', border: '1px solid #cbd5e1' }}
               onClick={() => setDeleteId(null)}
             >
-              Cancelar
+              Cancel
             </button>
             <button type="button" className="btn-primary" style={{ flex: 1, background: '#ef4444', border: 'none' }} onClick={handleDelete}>
-              Sim, Apagar
+              Yes, Delete
             </button>
           </div>
         </div>
@@ -481,10 +480,10 @@ export default function GuardianInventory() {
         <ModalCloseButton onClose={() => setContactItem(null)} />
         <div style={{ textAlign: 'center' }}>
           <div style={{ fontSize: '2.5rem', marginBottom: 10 }}>💬</div>
-          <h2 style={{ marginTop: 0, color: '#10b981' }}>Contactar Vendedor</h2>
+          <h2 style={{ marginTop: 0, color: '#10b981' }}>Contact Seller</h2>
           <p style={{ color: '#666', fontSize: '0.9rem', marginBottom: 20 }}>
-            Gostou do artigo <strong style={{ color: '#10b981' }}>{contactItem?.descricao}</strong>?
-            Entre em contacto direto para combinar negocio.
+            Like the item <strong style={{ color: '#10b981' }}>{contactItem?.descricao}</strong>?
+            Contact the seller directly to negotiate the deal.
           </p>
           <div
             style={{
@@ -496,15 +495,15 @@ export default function GuardianInventory() {
             }}
           >
             <p style={{ margin: '0 0 5px', fontSize: '0.85rem', color: '#64748b', fontWeight: 'bold', textTransform: 'uppercase' }}>
-              Telefone Direto
+              Direct Phone Number
             </p>
             <h3 style={{ margin: 0, color: 'var(--secondary)', letterSpacing: 2, fontSize: '1.8rem' }}>
               {contactItem?.telefone && contactItem.telefone !== 'null' ? contactItem.telefone : '---'}
             </h3>
           </div>
           <p style={{ fontSize: '0.8rem', color: '#94a3b8', marginBottom: 20, lineHeight: 1.4 }}>
-            A Ent&apos;Artes não intermedeia pagamentos nem se responsabiliza por transações entre
-            particulares no marketplace.
+            A Ent&apos;Artes does not mediate payments nor is it responsible for transactions between
+            individuals on the marketplace.
           </p>
           {contactItem?.telefone && contactItem.telefone !== 'null' && (
             <a
@@ -524,7 +523,7 @@ export default function GuardianInventory() {
               target="_blank"
               rel="noreferrer"
             >
-              Enviar WhatsApp
+              Send WhatsApp Message
             </a>
           )}
           <button
@@ -533,7 +532,7 @@ export default function GuardianInventory() {
             style={{ width: '100%', background: 'white', color: '#64748b', border: '1px solid #cbd5e1' }}
             onClick={() => setContactItem(null)}
           >
-            Fechar
+            Close
           </button>
         </div>
       </Modal>
@@ -542,14 +541,14 @@ export default function GuardianInventory() {
         <ModalCloseButton onClose={() => setRentItem(null)} />
         <div style={{ textAlign: 'center' }}>
           <div style={{ fontSize: '2.5rem', marginBottom: 10 }}>🏫</div>
-          <h2 style={{ marginTop: 0, color: 'var(--secondary)' }}>Requisitar Peça</h2>
+          <h2 style={{ marginTop: 0, color: 'var(--secondary)' }}>Request Item</h2>
           <p style={{ color: '#666', fontSize: '0.9rem', marginBottom: 20 }}>
-            Pedir aluguer da peça <strong style={{ color: 'var(--primary)' }}>{rentItem?.descricao}</strong>{' '}
-            à escola. A direção irá analisar o pedido; o pagamento é feito presencialmente na secretaria.
+            Request rental of the item <strong style={{ color: 'var(--primary)' }}>{rentItem?.descricao}</strong>{' '}
+            from the school. The administration will review the request; payment is made in person at the office.
             <br />
             <br />
             <strong>
-              Preço referência:{' '}
+              Reference Price:{' '}
               <span style={{ color: 'var(--primary)', fontSize: '1.1rem' }}>
                 {parseFloat(rentItem?.precoAluguer || 0).toFixed(2)}€
               </span>
@@ -560,7 +559,7 @@ export default function GuardianInventory() {
           <div style={{ display: 'flex', gap: 15, marginBottom: 15 }}>
             <div className="form-group" style={{ flex: 1 }}>
               <label style={{ display: 'block', marginBottom: 5, fontWeight: 'bold', color: 'var(--secondary)', fontSize: '0.85rem' }}>
-                Data de início *
+                Start Date *
               </label>
               <input
                 type="date"
@@ -582,7 +581,7 @@ export default function GuardianInventory() {
             </div>
             <div className="form-group" style={{ flex: 1 }}>
               <label style={{ display: 'block', marginBottom: 5, fontWeight: 'bold', color: 'var(--secondary)', fontSize: '0.85rem' }}>
-                Data de fim *
+                End Date *
               </label>
               <input
                 type="date"
@@ -597,11 +596,11 @@ export default function GuardianInventory() {
           </div>
           <div className="form-group" style={{ marginBottom: 25 }}>
             <label style={{ display: 'block', marginBottom: 5, fontWeight: 'bold', color: 'var(--secondary)' }}>
-              Observações (opcional)
+              Observations (optional)
             </label>
             <textarea
               rows={3}
-              placeholder="Alguma nota adicional?"
+              placeholder="Any additional notes?"
               value={rentDates.observacoes}
               onChange={(e) => setRentDates((d) => ({ ...d, observacoes: e.target.value }))}
               style={{ width: '100%', padding: 12, borderRadius: 8, border: '1px solid #ccc', resize: 'none' }}
@@ -614,10 +613,10 @@ export default function GuardianInventory() {
               style={{ flex: 1, background: 'white', color: '#64748b', border: '1px solid #cbd5e1' }}
               onClick={() => setRentItem(null)}
             >
-              Cancelar
+              Cancel
             </button>
             <button type="submit" className="btn-primary" style={{ flex: 2, padding: 12 }}>
-              Enviar pedido
+              Submit Request
             </button>
           </div>
         </form>
@@ -641,12 +640,12 @@ export default function GuardianInventory() {
           >
             ✓
           </div>
-          <h2 style={{ color: '#1e293b', marginBottom: 10 }}>Pedido enviado!</h2>
+          <h2 style={{ color: '#1e293b', marginBottom: 10 }}>Request Submitted!</h2>
           <p style={{ color: '#64748b', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: 30 }}>
-            O pedido de aluguer foi enviado à direção para aprovação.
+            The rental request has been sent to the administration for approval.
             <br />
-            Consulte o separador <strong>Alugados</strong> para acompanhar o estado. O pagamento é feito na
-            secretaria após aprovação.
+            Check the <strong>Rented</strong> tab to track the status. Payment is made at the
+            secretary after approval.
           </p>
           <button
             type="button"
@@ -654,7 +653,7 @@ export default function GuardianInventory() {
             style={{ width: '100%', padding: 12, background: '#10b981', border: 'none' }}
             onClick={() => setSuccessModal(false)}
           >
-            Entendido
+            I understand
           </button>
         </div>
       </Modal>
@@ -677,12 +676,12 @@ export default function GuardianInventory() {
           >
             ⚠️
           </div>
-          <h2 style={{ color: '#1e293b', marginBottom: 10 }}>Ação Não Permitida</h2>
+          <h2 style={{ color: '#1e293b', marginBottom: 10 }}>Action Not Allowed</h2>
           <p style={{ color: '#64748b', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: 30 }}>
-            Neste momento, as requisições de peças da escola têm de ser feitas exclusivamente por um{' '}
-            <strong>encarregado de educação</strong>.
+            At this moment, school part requests must be made exclusively by a{' '}
+            <strong>school administrator</strong>.
             <br />
-            <br />A sua conta de docente não tem permissão para realizar este aluguer.
+            <br />Your teacher account does not have permission to perform this rental.
           </p>
           <button
             type="button"
@@ -690,7 +689,7 @@ export default function GuardianInventory() {
             style={{ width: '100%', padding: 12, background: '#ef4444', border: 'none', fontWeight: 'bold' }}
             onClick={() => setProfessorBlock(false)}
           >
-            Entendido
+            I understand
           </button>
         </div>
       </Modal>

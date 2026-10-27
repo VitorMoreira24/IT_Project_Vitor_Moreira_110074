@@ -103,7 +103,7 @@ export default function GuardianSchedule() {
       pres.forEach((p) => presSet.add(`${p.idHorario}-${p.data}`));
       setPresences(presSet);
     } catch (e) {
-      console.error('Erro ao carregar horários:', e);
+      console.error('Error loading schedules:', e);
     } finally {
       setLoading(false);
     }
@@ -189,8 +189,8 @@ export default function GuardianSchedule() {
 
     if (!isToday) {
       return {
-        statusText: { text: 'Indisponível (Fora do dia)', color: '#64748b' },
-        buttonLabel: 'Aguardar dia da aula',
+        statusText: { text: 'Unavailable (Not on the scheduled day)', color: '#64748b' },
+        buttonLabel: 'Wait for the class day',
         buttonDisabled: true,
         buttonStyle: { backgroundColor: '#94a3b8' },
         dateStr,
@@ -200,8 +200,8 @@ export default function GuardianSchedule() {
     }
     if (agora < classDate) {
       return {
-        statusText: { text: `Disponível a partir das ${selectedClass.start}`, color: '#64748b' },
-        buttonLabel: 'Aguardar início da aula',
+        statusText: { text: `Unavailable from ${selectedClass.start}`, color: '#64748b' },
+        buttonLabel: 'Wait for the class to start',
         buttonDisabled: true,
         buttonStyle: { backgroundColor: '#94a3b8' },
         dateStr,
@@ -211,8 +211,8 @@ export default function GuardianSchedule() {
     }
     if (hasPresence) {
       return {
-        statusText: { text: 'Presença já registada', color: 'var(--success)' },
-        buttonLabel: '✓ Presença Confirmada',
+        statusText: { text: 'Unavailable (Presence already recorded)', color: 'var(--success)' },
+        buttonLabel: '✓ Presence Confirmed',
         buttonDisabled: true,
         buttonStyle: { backgroundColor: 'var(--success)' },
         dateStr,
@@ -221,8 +221,8 @@ export default function GuardianSchedule() {
       };
     }
     return {
-      statusText: { text: 'Aula em curso / realizada', color: '#64748b' },
-      buttonLabel: 'Marcar Presença',
+      statusText: { text: 'Unavailable (Not on the scheduled day)', color: '#64748b' },
+      buttonLabel: 'Mark Presence',
       buttonDisabled: false,
       buttonStyle: { backgroundColor: 'var(--success)' },
       dateStr,
@@ -243,14 +243,14 @@ export default function GuardianSchedule() {
       });
       setPresences((prev) => new Set(prev).add(modalState.presenceKey));
       await notify({
-        title: 'Sucesso',
-        message: 'Presença registada com sucesso!',
+        title: 'Success',
+        message: 'Presence registered successfully!',
         variant: 'success',
       });
       setModalOpen(false);
     } catch (err) {
-      const message = err.message || 'Falha de comunicação.';
-      await notify({ title: 'Aviso', message, variant: 'warning' });
+      const message = err.message || 'Communication error.';
+      await notify({ title: 'Warning', message, variant: 'warning' });
       if (err instanceof PresenceMarkError && err.status === 400 && modalState.presenceKey) {
         setPresences((prev) => new Set(prev).add(modalState.presenceKey));
       }
@@ -360,7 +360,7 @@ export default function GuardianSchedule() {
                 title: selectedClass.title,
                 teacher: selectedClass.teacher,
                 time: selectedClass.time,
-                studio: `Estúdio ${selectedClass.studio}`,
+                studio: `Studio ${selectedClass.studio}`,
               }
             : null
         }

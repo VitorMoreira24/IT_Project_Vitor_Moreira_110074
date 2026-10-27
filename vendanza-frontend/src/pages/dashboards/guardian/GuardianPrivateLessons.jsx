@@ -23,19 +23,19 @@ function ActionCell({ aula, onUpdate, onReportAbsence }) {
   if (estado === 'Pendente') {
     return (
       <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 'bold' }}>
-        Aguardar confirmação da aula
+        Wait for class confirmation
       </span>
     );
   }
   if (estado === 'Aguardar Direcao') {
     return (
       <span style={{ color: '#0369a1', fontSize: '0.85rem', fontWeight: 'bold' }}>
-        Prof. Aceitou (Aguardar Estúdio)
+        Prof. Accepted (Awaiting Studio)
       </span>
     );
   }
   if (estado === 'Agendada') {
-    return <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 'bold' }}>Aula marcada</span>;
+    return <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 'bold' }}>Class scheduled</span>;
   }
   if (estado === 'Realizada') {
     const dataAula = new Date(`${dia}T${horaInicio}`);
@@ -49,7 +49,7 @@ function ActionCell({ aula, onUpdate, onReportAbsence }) {
             style={{ padding: '4px 8px', fontSize: '0.75rem', borderColor: '#2c8927', color: '#2c8927' }}
             onClick={() => onUpdate(idAulaPrivada, 'Concluida')}
           >
-            ✓ Confirmar Presença
+            ✓ Confirm Presence
           </button>
           <button
             type="button"
@@ -57,27 +57,27 @@ function ActionCell({ aula, onUpdate, onReportAbsence }) {
             style={{ padding: '4px 8px', fontSize: '0.75rem', color: '#ef4444', borderColor: '#ef4444' }}
             onClick={() => onReportAbsence(idAulaPrivada)}
           >
-            ❌ Reportar Falta
+            ❌ Report Absence
           </button>
         </div>
       );
     }
     return (
       <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 'bold' }}>
-        Prazo de verificação expirado
+        Verification period expired
       </span>
     );
   }
   if (estado === 'Concluida' || estado === 'Concluída') {
-    return <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 'bold' }}>Concluída</span>;
+    return <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 'bold' }}>Completed</span>;
   }
   if (estado === 'Falta') {
-    return <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 'bold' }}>Falta registada</span>;
+    return <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 'bold' }}>Foul recorded</span>;
   }
   if (estado === 'Rejeitada' || estado === 'Cancelada') {
-    return <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 'bold' }}>Cancelada</span>;
+    return <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 'bold' }}>Cancelled</span>;
   }
-  return <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 'bold' }}>Aguardar professor</span>;
+  return <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 'bold' }}>Wait for the teacher</span>;
 }
 
 export default function GuardianPrivateLessons() {
@@ -106,23 +106,23 @@ export default function GuardianPrivateLessons() {
 
   const handleUpdate = async (id, estado) => {
     const ok = await confirm({
-      title: 'Confirmar',
-      message: `Confirma que a aula foi ${estado}? (Esta ação envia o registo para faturação)`,
+      title: 'Confirm',
+      message: `Confirm that the lesson was ${estado}? (This action sends the record for invoicing)`,
     });
     if (!ok) return;
 
     try {
       await updatePrivateLessonState(id, estado);
       await notify({
-        title: 'Sucesso',
-        message: 'Presença registada com sucesso!',
+        title: 'Success',
+        message: 'Presence registered successfully!',
         variant: 'success',
       });
       load();
     } catch {
       await notify({
-        title: 'Erro',
-        message: 'Erro ao atualizar o estado da aula.',
+        title: 'Error',
+        message: 'Error updating the lesson status.',
         variant: 'error',
       });
     }
@@ -130,10 +130,10 @@ export default function GuardianPrivateLessons() {
 
   const handleReportAbsence = async (id) => {
     const ok = await confirm({
-      title: 'Reportar falta',
-      message: 'Tem a certeza que deseja reportar a sua FALTA nesta aula?',
+      title: 'Report Absence',
+      message: 'Are you sure you want to report your absence for this lesson?',
       danger: true,
-      confirmLabel: 'Reportar Falta',
+      confirmLabel: 'Report Absence',
     });
     if (!ok) return;
     await handleUpdate(id, 'Falta');
@@ -143,25 +143,25 @@ export default function GuardianPrivateLessons() {
     <section className="section-view active">
       <LoadingOverlay visible={loading} />
       <div className="card">
-        <h2>Histórico</h2>
+        <h2>History</h2>
         <div className="table-responsive">
           <table id="historyTable">
             <thead>
               <tr>
-                <th>Data</th>
-                <th>Horário</th>
-                <th>Professor</th>
-                <th>Formato</th>
-                <th>Estúdio</th>
-                <th>Estado</th>
-                <th>Ação</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Teacher</th>
+                <th>Format</th>
+                <th>Studio</th>
+                <th>Status</th>
+                <th>Action</th>
               </tr>
             </thead>
             <tbody>
               {!loading && aulas.length === 0 && (
                 <tr>
                   <td colSpan={7} style={{ textAlign: 'center' }}>
-                    Ainda não solicitou nenhuma aula privada.
+                    You have not requested any private lessons yet.
                   </td>
                 </tr>
               )}

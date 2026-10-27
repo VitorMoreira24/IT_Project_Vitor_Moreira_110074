@@ -7,7 +7,7 @@ import { apiJson } from '../api/client';
 export function useTeacherProfile() {
   const { user } = useAuth();
   const [profile, setProfile] = useState({
-    nome: user?.nome ? `${user.nome} ${user.apelido || ''}`.trim() : 'A carregar...',
+    nome: user?.nome ? `${user.nome} ${user.apelido || ''}`.trim() : 'Loading...',
     telefone: '',
     nif: '',
     email: user?.email || '',
@@ -34,7 +34,7 @@ export function useTeacherProfile() {
           email: user?.email || dados.email || '',
         });
       } catch (e) {
-        console.error('Erro ao carregar perfil do professor:', e);
+        console.error('Error loading teacher profile:', e);
         if (!cancelled && user?.nome) {
           setProfile({
             nome: `${user.nome} ${user.apelido || ''}`.trim(),

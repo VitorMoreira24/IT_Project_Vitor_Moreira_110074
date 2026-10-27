@@ -51,7 +51,7 @@ export default function PublicHeader({ hero = false, heroTitle, heroSubtitle, ch
             <div className="contacts">
               <span>PORTUGAL</span>
               <span>+351 912 345 678</span>
-              <span>GERAL@ENTARTES.PT</span>
+              <span>GERAL@ENTART.PT</span>
             </div>
             <div className="social-links">
               <a
@@ -82,18 +82,18 @@ export default function PublicHeader({ hero = false, heroTitle, heroSubtitle, ch
             </div>
             <ul className="nav-menu">
               <li>
-                <Link to="/escola">A ESCOLA</Link>
+                <Link to="/escola">THE SCHOOL</Link>
               </li>
               <li>
-                <a href="#">PROJETOS</a>
+                <a href="#">PROJECTS</a>
               </li>
               <li>
                 <a href={INSCRICAO_URL} target="_blank" rel="noreferrer">
-                  INSCRIÇÃO
+                  REGISTRATION
                 </a>
               </li>
               <li>
-                <a href="#">CONTACTO</a>
+                <a href="#">CONTACT</a>
               </li>
               <li className="login-item">
                 <Link to="/login" className="btn-login">

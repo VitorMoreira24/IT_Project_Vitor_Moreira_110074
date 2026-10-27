@@ -37,7 +37,7 @@ export function getTimeUntilReturn(dataFim) {
   const diff = end.getTime() - now.getTime();
 
   if (diff <= 0) {
-    return 'Prazo de entrega ultrapassado — aguarde confirmação da escola';
+    return 'Delivery deadline exceeded — please await confirmation from the school';
   }
 
   const days = Math.floor(diff / 86400000);
@@ -45,12 +45,12 @@ export function getTimeUntilReturn(dataFim) {
   const minutes = Math.floor((diff % 3600000) / 60000);
 
   if (days > 0) {
-    return `Faltam ${days} dia(s) e ${hours}h para entregar`;
+    return `Remaining ${days} day(s) and ${hours}h to deliver`;
   }
   if (hours > 0) {
-    return `Faltam ${hours}h e ${minutes}min para entregar`;
+    return `Remaining ${hours}h and ${minutes}min to deliver`;
   }
-  return `Faltam ${minutes} minuto(s) para entregar`;
+  return `Remaining ${minutes} minute(s) to deliver`;
 }
 
 export function isPendingRental(estado) {
@@ -63,14 +63,14 @@ export function isPendingRental(estado) {
 }
 
 export function rentalStateLabel(estado) {
-  if (isPendingRental(estado)) return 'Aguarda aprovação';
+  if (isPendingRental(estado)) return 'Waiting for approval';
   switch (estado) {
     case RENTAL_STATES.ACTIVE:
-      return 'Em aluguer';
+      return 'In rental';
     case RENTAL_STATES.REJECTED:
-      return 'Recusado';
+      return 'Rejected';
     case RENTAL_STATES.DONE:
-      return 'Concluído';
+      return 'Completed';
     default:
       return estado || '—';
   }

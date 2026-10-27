@@ -29,7 +29,7 @@ export async function deleteInventoryItem(id) {
   const response = await fetchComToken(`${ENDPOINTS.inventario}/itens/${id}`, {
     method: 'DELETE',
   });
-  if (!response.ok) throw new Error('Erro ao apagar');
+  if (!response.ok) throw new Error('Error while deleting');
 }
 
 export async function rentInventoryItem(data) {
@@ -50,7 +50,7 @@ export async function submitRentalRequest({ idArtefacto, idEncEducacao, dataInic
     dataInicio,
     dataFim,
     valor: valor ?? 0,
-    estado: 'Aguardar Aprovacao',
+    estado: 'Awaiting Approval',
   });
 }
 

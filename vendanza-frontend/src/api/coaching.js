@@ -25,7 +25,7 @@ export async function submitCoachingRequest(payload) {
   });
   if (!response.ok) {
     const text = await response.text();
-    throw new Error(text || 'Erro ao enviar pedido');
+    throw new Error(text || 'Error sending request');
   }
   return response.json().catch(() => ({}));
 }

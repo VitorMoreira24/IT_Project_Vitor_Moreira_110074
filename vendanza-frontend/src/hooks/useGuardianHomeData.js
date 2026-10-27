@@ -5,13 +5,13 @@ import { ENDPOINTS } from '../api/config';
 import { apiJson } from '../api/client';
 
 const MESES = [
-  'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
-  'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro',
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
 const MAPA_DIAS = {
-  0: 'Domingo', 1: 'Segunda-feira', 2: 'Terça-feira', 3: 'Quarta-feira',
-  4: 'Quinta-feira', 5: 'Sexta-feira', 6: 'Sábado',
+  0: 'Sunday', 1: 'Monday', 2: 'Tuesday', 3: 'Wednesday',
+  4: 'Thursday', 5: 'Friday', 6: 'Saturday',
 };
 
 function calcDuracaoMin(inicio, fim) {
@@ -24,7 +24,7 @@ function calcDuracaoMin(inicio, fim) {
 export function useGuardianHomeData() {
   const { user } = useAuth();
   const [data, setData] = useState({
-    mensalidade: `Paga / ${MESES[new Date().getMonth()]}`,
+    mensalidade: `Pago / ${MESES[new Date().getMonth()]}`,
     turmas: '00',
     aulasHoje: '0 / 0h',
     pendentes: '00',
@@ -100,7 +100,7 @@ export function useGuardianHomeData() {
           loading: false,
         });
       } catch (e) {
-        console.error('Erro resumo home encarregado:', e);
+        console.error('Error in home summary for person in charge:', e);
         if (!cancelled) setData((s) => ({ ...s, loading: false }));
       }
     })();

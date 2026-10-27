@@ -29,7 +29,7 @@ export default function Login() {
     try {
       await login(email, password);
     } catch (err) {
-      setError(err.message || 'Erro: O servidor Backend não está a responder.');
+      setError(err.message || 'Error: The Backend server is not responding.');
     } finally {
       setLoading(false);
     }
@@ -40,16 +40,16 @@ export default function Login() {
     try {
       await recuperarPalavraPasse(recoverEmail);
       await notify({
-        title: 'Email enviado',
+        title: 'Email sent',
         message:
-          'Se o email existir na nossa base de dados, receberá um link de recuperação em breve!',
+          'If the email exists in our database, you will receive a recovery link shortly!',
         variant: 'success',
       });
       setShowRecover(false);
     } catch {
       await notify({
-        title: 'Erro',
-        message: 'Erro de ligação ao servidor.',
+        title: 'Error',
+        message: 'Error connecting to the server.',
         variant: 'error',
       });
     }
@@ -71,26 +71,26 @@ export default function Login() {
       <div className="login-chrome">
         <img src="/imagens/LOGOENTARTESESCOLADEDANARBRANCO.png" alt="Ent'Artes" />
         <Link to="/" className="login-back-link">
-          ← Voltar ao Website
+          ← Back to Website
         </Link>
       </div>
 
       <div className="video-tagline">
         <h1>
-          ONDE A ARTE GANHA <span className="gold">MOVIMENTO</span>
+          WHERE ART WINS <span className="gold">MOVEMENT</span>
         </h1>
-        <p>Escola de Dança de Braga</p>
+        <p>Braga Dance School</p>
       </div>
 
       <div className="auth-wrapper">
         <div className="auth-card">
           <div className="auth-card-header">
-            <h2>Bem-vindo!</h2>
-            <p>Aceda à sua conta para continuar na plataforma.</p>
+            <h2>Welcome!</h2>
+            <p>Sign in to your account to continue on the platform.</p>
           </div>
 
           <div className="auth-tabs">
-            <div className="auth-tab active">Entrar</div>
+            <div className="auth-tab active">Sign In</div>
           </div>
 
           {isAuthenticated && (
@@ -105,7 +105,7 @@ export default function Login() {
                 color: '#0369a1',
               }}
             >
-              Já tem sessão iniciada.{' '}
+              You are already logged in.{' '}
               <a
                 href={getDashboardPath(userType)}
                 onClick={(e) => {
@@ -117,9 +117,9 @@ export default function Login() {
                 }}
                 style={{ fontWeight: 700, color: '#0e7490' }}
               >
-                Ir para a área reservada
+                Go to the reserved area
               </a>{' '}
-              ou{' '}
+              or{' '}
               <button
                 type="button"
                 onClick={logout}
@@ -133,9 +133,9 @@ export default function Login() {
                   padding: 0,
                 }}
               >
-                terminar sessão
+                end session
               </button>{' '}
-              para entrar com outra conta.
+              to sign in with another account.
             </div>
           )}
 
@@ -148,19 +148,19 @@ export default function Login() {
               <input
                 type="email"
                 id="loginEmail"
-                placeholder="O seu email..."
+                placeholder="Your email..."
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
             </div>
             <div className="form-group">
-              <label htmlFor="loginPassword">Palavra-passe</label>
+              <label htmlFor="loginPassword">Password</label>
               <div className="input-pw-wrapper">
                 <input
                   type={showPassword ? 'text' : 'password'}
                   id="loginPassword"
-                  placeholder="A sua palavra-passe..."
+                  placeholder="Your password..."
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -177,7 +177,7 @@ export default function Login() {
             </div>
             <div className="form-meta" style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
               <label className="remember-label">
-                <input type="checkbox" /> <span>Lembrar-me</span>
+                <input type="checkbox" /> <span>Remember me</span>
               </label>
               <button
                 type="button"
@@ -185,7 +185,7 @@ export default function Login() {
                 style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--primary)' }}
                 onClick={() => setShowRecover(true)}
               >
-                Esqueceu-se da palavra-passe?
+                Forgot your password?
               </button>
             </div>
             <button
@@ -194,7 +194,7 @@ export default function Login() {
               style={{ width: '100%', marginTop: 10, borderRadius: 50 }}
               disabled={loading}
             >
-              {loading ? 'A entrar...' : 'Entrar na Plataforma'}
+              {loading ? 'Signing in...' : 'Sign in to the Platform'}
             </button>
           </form>
         </div>
@@ -215,10 +215,10 @@ export default function Login() {
             >
               ×
             </button>
-            <h2 style={{ marginTop: 0, color: 'var(--secondary)' }}>Recuperar Conta</h2>
+            <h2 style={{ marginTop: 0, color: 'var(--secondary)' }}>Recover Account</h2>
             <p style={{ color: '#666', fontSize: '0.9rem', marginBottom: 20 }}>
-              Insira o seu email associado à conta. Enviaremos as instruções para redefinir a sua
-              palavra-passe.
+              Enter your email associated with the account. We will send instructions to reset your
+              password.
             </p>
             <form onSubmit={handleRecover}>
               <div className="form-group" style={{ marginBottom: 20, textAlign: 'left' }}>
@@ -239,10 +239,10 @@ export default function Login() {
                   style={{ background: 'white', color: '#64748b', border: '1px solid #cbd5e1', width: '40%' }}
                   onClick={() => setShowRecover(false)}
                 >
-                  Cancelar
+                  Cancel
                 </button>
                 <button type="submit" className="btn-primary" style={{ width: '60%', padding: 12 }}>
-                  Enviar Email
+                  Send Email
                 </button>
               </div>
             </form>

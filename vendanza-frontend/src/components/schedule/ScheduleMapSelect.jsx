@@ -14,7 +14,7 @@ export default function ScheduleMapSelect({ options, value, onChange }) {
       </div>
       <div className="schedule-map-filter__control">
         <label htmlFor="schedule-map-select" className="schedule-map-filter__label">
-          Filtrar horário
+          Filter Time
         </label>
         <div className="schedule-map-filter__select-wrap">
           <select

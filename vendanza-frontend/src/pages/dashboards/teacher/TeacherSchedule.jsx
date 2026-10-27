@@ -41,7 +41,7 @@ export default function TeacherSchedule() {
   const [modalOpen, setModalOpen] = useState(false);
 
   const teacherName =
-    profile.nome && profile.nome !== 'A carregar...'
+    profile.nome && profile.nome !== 'loading...'
       ? profile.nome
       : user?.nome
         ? `${user.nome} ${user.apelido || ''}`.trim()
@@ -63,7 +63,7 @@ export default function TeacherSchedule() {
             modality: modFiltro,
             start: h.horaInicio.substring(0, 5),
             duration: calcDurationMin(h.horaInicio, h.horaFim),
-            title: h.modalidade?.descricao || 'Turma Regular',
+            title: h.modalidade?.descricao || 'Regular Class',
             time: formatTimeRange(h.horaInicio, h.horaFim),
             teacher: teacherName,
             studio: h.idEstudio,
@@ -73,7 +73,7 @@ export default function TeacherSchedule() {
         });
       setBlocks(mine);
     } catch (e) {
-      console.error('Erro ao carregar horário do professor:', e);
+      console.error('Error loading teacher\'s schedule:', e);
     } finally {
       setLoading(false);
     }
@@ -121,8 +121,8 @@ export default function TeacherSchedule() {
         <div className="map-navigator">
           <div style={{ width: 40 }} />
           <div style={{ textAlign: 'center' }}>
-            <h2>O Meu Horário Regular</h2>
-            <p>Turmas semanais atribuídas</p>
+            <h2>My Regular Schedule</h2>
+            <p>Regular classes assigned</p>
           </div>
           <div style={{ width: 40 }} />
         </div>
@@ -221,7 +221,7 @@ export default function TeacherSchedule() {
                 title: selectedClass.title,
                 teacher: selectedClass.teacher,
                 time: selectedClass.time,
-                studio: `Estúdio ${selectedClass.studio}`,
+                studio: `Studio ${selectedClass.studio}`,
               }
             : null
         }

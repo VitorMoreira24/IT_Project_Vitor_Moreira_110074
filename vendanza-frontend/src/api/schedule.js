@@ -33,7 +33,7 @@ export async function markPresence(payload) {
   });
   if (!response.ok) {
     const data = await response.json().catch(() => ({}));
-    throw new PresenceMarkError(data.message || 'Erro ao marcar presença', response.status);
+    throw new PresenceMarkError(data.message || 'Error while marking attendance', response.status);
   }
   return response.json().catch(() => ({}));
 }
@@ -48,6 +48,6 @@ export async function updatePrivateLessonState(id, estado) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ estado }),
   });
-  if (!response.ok) throw new Error('Erro ao atualizar o estado da aula');
+  if (!response.ok) throw new Error('Error while updating the lesson state');
   return response.json().catch(() => ({}));
 }

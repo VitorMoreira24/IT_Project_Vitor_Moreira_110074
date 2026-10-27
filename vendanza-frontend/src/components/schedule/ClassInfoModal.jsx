@@ -29,14 +29,14 @@ export default function ClassInfoModal({
       <hr style={{ margin: '15px 0', border: 0, borderTop: '1px solid #eee' }} />
       <div className="modal-details">
         <p>
-          <strong>Horário:</strong> {classInfo.time}
+          <strong>Time:</strong> {classInfo.time}
         </p>
         <p>
-          <strong>Estúdio:</strong> {classInfo.studio}
+          <strong>Studio:</strong> {classInfo.studio}
         </p>
         {!readOnly && statusText && (
           <p>
-            <strong>Estado:</strong>{' '}
+            <strong>State:</strong>{' '}
             <span style={{ fontWeight: 'bold', color: statusText.color }}>{statusText.text}</span>
           </p>
         )}

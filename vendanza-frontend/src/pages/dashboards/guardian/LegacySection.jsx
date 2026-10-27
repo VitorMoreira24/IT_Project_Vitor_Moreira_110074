@@ -6,10 +6,10 @@ export default function LegacySection({ title, description, legacyPath }) {
         <h2 style={{ marginTop: 0 }}>{title}</h2>
         {description && <p style={{ color: '#64748b' }}>{description}</p>}
         <p style={{ color: '#94a3b8', fontSize: '0.9rem' }}>
-          Módulo do professor em migração para React.
+          Teacher module being migrated to React.
         </p>
         <a href={legacyPath} className="btn-primary" style={{ display: 'inline-block', marginTop: 16, textDecoration: 'none' }}>
-          Abrir versão legada
+          Open legacy version
         </a>
       </div>
     </section>

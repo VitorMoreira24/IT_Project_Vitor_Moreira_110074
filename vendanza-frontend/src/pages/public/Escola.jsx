@@ -9,7 +9,7 @@ export default function Escola() {
       <section className="page-banner">
         <div className="container">
           <h1>
-            A NOSSA <span className="gold">HISTÓRIA</span>
+            OUR <span className="gold">HISTORY</span>
           </h1>
         </div>
       </section>
@@ -17,55 +17,43 @@ export default function Escola() {
       <main className="content-section">
         <div className="container grid-content">
           <div className="text-main">
-            <h2>ENT'ARTES</h2>
+            <h2>ENT'ART</h2>
             <p>
-              A Ent'Artes - Escola de Dança conta já com mais de 14 anos, durante os quais criou um
-              percurso de excelência e mérito quer a nível nacional, quer a nível internacional.
+              A Ent'Art - The dance school has been in existence for over 14 years, during which time it has established a track record of excellence and merit, both nationally and internationally.
             </p>
             <p>
-              A Instituição Bracarense foi já galardoada com a medalha de mérito municipal, recebeu
-              mais de 900 distinções incluindo importantes competições a nível mundial (Youth America
-              Grand Prix, TanzOlymp, European Grand Prix, Prémio Internacional de Danza Roseta Mauri,
-              Dance World Cup, All Dance, Global Dance Open entre outros), bem como diversas bolsas de
-              estudo para algumas das mais prestigiadas escolas de dança do mundo (Basel Theater Ballet
-              Schule, Zurich Dance Academy, Royal Ballet School, École de Danse de la Ópera de Paris,
-              Staaliche BalletSchule Berlin, English National Ballet School entre outras).
+              The institution from Braga has been awarded the municipal medal of merit and has received over 900 distinctions, including those from major global competitions (such as the Youth America Grand Prix, TanzOlymp, European Grand Prix, Roseta Mauri International Dance Prize, Dance World Cup, All Dance, and the Global Dance Open, among others). It has also secured numerous scholarships for students to attend some of the world’s most prestigious dance schools, including the Basel Theater Ballet School, Zurich Dance Academy, Royal Ballet School, Paris Opera Ballet School, Staatliche Ballettschule Berlin, and the English National Ballet School, among others.
             </p>
             <p>
-              Focada na formação em dança, a Ent&apos;Artes recebe alunos a partir dos 2 anos e meio e
-              disponibiliza aulas das mais diversas modalidades. Para além de um regime lúdico, a
-              Ent&apos;Artes oferece também a possibilidade de um trabalho dirigido à formação intensiva em
-              dança.
+              Focused on dance education, Ent'Art welcomes students from the age of two and a half and offers classes in a wide variety of styles. In addition to a recreational approach, Ent'Artes also provides the option of a program geared toward intensive dance training.
             </p>
             <p>
-              Para além do ensino, a Ent&apos;Artes — Escola de Dança — criou vários outros projetos, tais como a
-              Plataforma Ent'Artes, o Motus Dance Project, a Soma das Artes e o Ent'Artes Studio Training
-              que contemplam a dança de uma forma mais abrangente e profissionalizante.
+              Beyond instruction, Ent'Art — School of Dance — has created several other projects, such as the
+              Ent'Art Platform, the Motus Dance Project, Soma das Artes, and Ent'Art Studio Training,
+              which approach dance in a more comprehensive and professional-oriented manner.
             </p>
           </div>
 
           <aside className="side-info">
             <div className="info-block">
-              <h3>Os nossos valores</h3>
+              <h3>Our values</h3>
               <ul className="gold-list">
-                <li>Profissionalismo</li>
-                <li>Excelência</li>
+                <li>Professionalism</li>
+                <li>Excellence</li>
                 <li>Rigor</li>
-                <li>Respeito</li>
-                <li>Qualidade</li>
+                <li>Respect</li>
+                <li>Quality</li>
               </ul>
             </div>
             <div className="info-block">
-              <h3>A nossa missão</h3>
+              <h3>Our mission</h3>
               <p>
-                Promover a formação em dança com elevado nível de qualidade e excelência. Sensibilizar o
-                público para a dança e contribuir, em todo o nosso percurso, para a valorização e o
-                enriquecimento cultural.
+                To provide dance training of a high standard and excellence. To raise public awareness of dance and, throughout our journey, contribute to cultural appreciation and enrichment.
               </p>
             </div>
             <div className="info-block">
-              <h3>A nossa visão</h3>
-              <p>Ser uma instituição de referência, a nível internacional, para a formação em Dança.</p>
+              <h3>Our vision</h3>
+              <p>To be a reference institution, at the international level, for dance education.</p>
             </div>
           </aside>
         </div>

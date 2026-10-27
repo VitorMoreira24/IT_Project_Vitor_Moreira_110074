@@ -66,19 +66,19 @@ export default function GuardianRentedPanel({ userId, visible }) {
   return (
     <div style={{ position: 'relative', minHeight: 120 }}>
       {loading && (
-        <p style={{ textAlign: 'center', color: '#64748b', padding: 24 }}>A carregar alugueres…</p>
+        <p style={{ textAlign: 'center', color: '#64748b', padding: 24 }}>Loading rentals…</p>
       )}
 
       {!loading && (
         <>
           <p style={{ color: '#666', marginBottom: 20 }}>
-            Peças da escola que requisitou. O pagamento é feito presencialmente na secretaria após
-            aprovação.
+           Items requested by the school. Payment is to be made in person at the administrative office following
+            approval.
           </p>
 
           {active.length === 0 && (
             <p style={{ color: '#94a3b8', textAlign: 'center', padding: '2rem 0' }}>
-              Não tem alugueres ativos. Requisite uma peça no catálogo da escola.
+              You have no active rentals. Request an item from the school catalog.
             </p>
           )}
 
@@ -134,7 +134,7 @@ export default function GuardianRentedPanel({ userId, visible }) {
                     </div>
                     {art && (
                       <p style={{ margin: '0 0 12px', color: '#64748b', fontSize: '0.9rem' }}>
-                        {art.categoria} · Tam. {art.tamanho || '—'} ·{' '}
+                        {art.categoria} · Size: {art.tamanho || '—'} ·{' '}
                         {formatInventoryPrice(art.precoAluguer)}
                       </p>
                     )}
@@ -154,7 +154,7 @@ export default function GuardianRentedPanel({ userId, visible }) {
                             textTransform: 'uppercase',
                           }}
                         >
-                          Pedido em
+                          Ordered on
                         </strong>
                         <p style={{ margin: '4px 0 0', fontWeight: 600 }}>
                           {formatRentalDateTime(r.dataInicio)}
@@ -182,7 +182,7 @@ export default function GuardianRentedPanel({ userId, visible }) {
                             textTransform: 'uppercase',
                           }}
                         >
-                          Fim / entrega
+                          End / delivery
                         </strong>
                         <p style={{ margin: '4px 0 0', fontWeight: 600 }}>
                           {formatRentalDate(r.dataFim)}
@@ -197,7 +197,7 @@ export default function GuardianRentedPanel({ userId, visible }) {
                               textTransform: 'uppercase',
                             }}
                           >
-                            Tempo restante
+                            Time remaining
                           </strong>
                           <p style={{ margin: '4px 0 0', fontWeight: 700, color: '#0e7490' }}>
                             {getTimeUntilReturn(r.dataFim)}
@@ -207,7 +207,7 @@ export default function GuardianRentedPanel({ userId, visible }) {
                     </div>
                     {isPendingRental(r.estado) && (
                       <p style={{ margin: '12px 0 0', fontSize: '0.85rem', color: '#b45309' }}>
-                        O pedido está à espera de aprovação da direção.
+                        The request is awaiting approval from management.
                       </p>
                     )}
                   </div>
@@ -218,7 +218,7 @@ export default function GuardianRentedPanel({ userId, visible }) {
 
           {history.length > 0 && (
             <>
-              <h3 style={{ marginTop: 32, marginBottom: 16, color: '#64748b' }}>Histórico</h3>
+              <h3 style={{ marginTop: 32, marginBottom: 16, color: '#64748b' }}>History</h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {history.map((r) => {
                   const art = r.artefacto;

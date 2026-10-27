@@ -31,19 +31,19 @@ export default function GuardianHome() {
                   textTransform: 'uppercase',
                 }}
               >
-                Bem-vindo(a) de volta
+                Welcome back
               </p>
               <h1 className="user-name">{profile.nome}</h1>
               <p>
-                Acompanhe o percurso da sua educanda. Aceda rapidamente aos horários, pagamentos e
-                estado das suas requisições.
+                Track the progress of your student. Access quickly to schedules, payments and
+                the status of your requests.
               </p>
               <Link
                 to="/portal/horario"
                 className="inv-tab-btn active"
                 style={{ padding: '8px 20px', marginTop: 10, display: 'inline-block' }}
               >
-                Ver Mapa de Aulas Completo
+                View Complete Class Schedule
               </Link>
             </div>
             <div className="welcome-illustration">📅</div>
@@ -51,7 +51,7 @@ export default function GuardianHome() {
 
           <div className="stats-2x2">
             <div className="stat-box">
-              <h4>Aulas Hoje</h4>
+              <h4>Classes Today</h4>
               <div className="val val-cyan">
                 {loading ? '0' : aulasHoje.split(' / ')[0]}
                 <span>
@@ -61,49 +61,49 @@ export default function GuardianHome() {
               </div>
             </div>
             <div className="stat-box">
-              <h4>Pendentes</h4>
+              <h4>Pending</h4>
               <div className="val val-orange">
                 {loading ? '00' : pendentes} <span>Coachings</span>
               </div>
             </div>
             <div className="stat-box">
-              <h4>Mensalidade</h4>
+              <h4>Monthly Fee</h4>
               <div className="val val-green">{mensalidade}</div>
             </div>
             <div className="stat-box">
-              <h4>Modalidades Inscritas</h4>
+              <h4>Enrolled Modalities</h4>
               <div className="val val-dark">
-                {turmas} <span>Ativas</span>
+                {turmas} <span>Active</span>
               </div>
             </div>
           </div>
 
           <div className="guardian-card">
             <h3 style={{ margin: '0 0 1.5rem', color: '#1e293b', fontSize: '1.1rem' }}>
-              Histórico de Aulas
+              History of Classes
             </h3>
             <div className="custom-table-wrapper">
               <table className="clean-table">
                 <thead>
                   <tr>
-                    <th>Estado</th>
-                    <th>Turma / Modalidade</th>
-                    <th>Professor</th>
-                    <th>Horário</th>
+                    <th>State</th>
+                    <th>Class / Modality</th>
+                    <th>Teacher</th>
+                    <th>Time</th>
                   </tr>
                 </thead>
                 <tbody>
                   {loading && (
                     <tr>
                       <td colSpan={4} style={{ textAlign: 'center', color: '#64748b' }}>
-                        A carregar histórico...
+                        Loading history...
                       </td>
                     </tr>
                   )}
                   {!loading && historico.length === 0 && (
                     <tr>
                       <td colSpan={4} style={{ textAlign: 'center', padding: 20, color: '#64748b' }}>
-                        Sem histórico recente.
+                        No recent history.
                       </td>
                     </tr>
                   )}
@@ -130,7 +130,7 @@ export default function GuardianHome() {
                           {aula.horaInicio?.substring(0, 5)} - {aula.horaFim?.substring(0, 5)}
                           <br />
                           <span style={{ fontSize: '0.8rem', fontWeight: 'bold' }}>
-                            Estúdio {aula.estudio?.idEstudio ?? 'N/A'}
+                            Studio {aula.estudio?.idEstudio ?? 'N/A'}
                           </span>
                         </td>
                       </tr>

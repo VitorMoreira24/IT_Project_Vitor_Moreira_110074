@@ -19,7 +19,7 @@ export function isVisibleInGeneralCatalog(item, rentedArtefactoIds = null) {
   if (isEscolaItem(item)) {
     return !isEscolaRented(item, rentedArtefactoIds);
   }
-  return item.disponibilidade === 'Disponível';
+  return item.disponibilidade === 'Available';
 }
 
 export function canRequestEscolaItem(item, rentedArtefactoIds = null) {
@@ -27,7 +27,7 @@ export function canRequestEscolaItem(item, rentedArtefactoIds = null) {
 }
 
 export function formatInventoryPrice(precoAluguer) {
-  return parseFloat(precoAluguer) === 0 ? 'Grátis' : `${parseFloat(precoAluguer).toFixed(2)}€`;
+  return parseFloat(precoAluguer) === 0 ? 'Free' : `${parseFloat(precoAluguer).toFixed(2)}€`;
 }
 
 export function hasInventoryImage(item) {

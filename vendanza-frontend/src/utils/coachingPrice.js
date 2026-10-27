@@ -30,13 +30,13 @@ export function validateCoachingDateTime(date, startTime, durationMinutes) {
   const day = dayDate.getDay();
 
   if (day === 0) {
-    return { valid: false, message: 'Não são permitidas marcações aos Domingos.' };
+    return { valid: false, message: 'Appointments are not permitted on Sundays.' };
   }
 
   if (minutes !== 0 && minutes !== 15 && minutes !== 30) {
     return {
       valid: false,
-      message: 'A hora de início deve ser em intervalos de 15 minutos (Ex: :00, :15, :30).',
+      message: 'The start time must be in 15-minute intervals (e.g., :00, :15, :30).',
     };
   }
 
@@ -47,7 +47,7 @@ export function validateCoachingDateTime(date, startTime, durationMinutes) {
 
   if (startTotal < minStartTotal) {
     const timeStr = day === 6 ? '09:00' : '18:00';
-    return { valid: false, message: `Para este dia, o horário mínimo de início é ${timeStr}.` };
+    return { valid: false, message: `For this day, the minimum start time is ${timeStr}.` };
   }
 
   if (endTotal > maxEndTotal) {
@@ -55,7 +55,7 @@ export function validateCoachingDateTime(date, startTime, durationMinutes) {
     const maxMin = (maxEndTotal - durationMinutes) % 60;
     return {
       valid: false,
-      message: `A aula não pode terminar depois das 22:30. Com ${durationMinutes} min, a hora máxima de início seria ${maxStart}h${maxMin}.`,
+      message: `The lesson cannot end after 22:30. With ${durationMinutes} minutes, the latest start time would be ${maxStart}h${maxMin}.`,
     };
   }
 

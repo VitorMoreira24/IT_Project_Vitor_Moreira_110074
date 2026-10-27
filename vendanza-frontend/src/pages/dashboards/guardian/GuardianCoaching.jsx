@@ -19,10 +19,10 @@ const FORMAT_OPTIONS = [
 ];
 
 const DURATION_OPTIONS = [
-  { value: '30', label: '30 Minutos' },
-  { value: '60', label: '60 Minutos' },
-  { value: '90', label: '90 Minutos' },
-  { value: '120', label: '120 Minutos' },
+  { value: '30', label: '30 Minutes' },
+  { value: '60', label: '60 Minutes' },
+  { value: '90', label: '90 Minutes' },
+  { value: '120', label: '120 Minutes' },
 ];
 
 export default function GuardianCoaching() {
@@ -109,11 +109,11 @@ export default function GuardianCoaching() {
   }, [modalityId, loadTeachers]);
 
   const showWarning = (message) =>
-    notify({ title: 'Aviso', message, variant: 'warning' });
+    notify({ title: 'Warning', message, variant: 'warning' });
 
   const handleDateChange = (value) => {
     if (value && new Date(value).getDay() === 0) {
-      showWarning('Não são permitidas marcações aos Domingos.');
+      showWarning('No appointments are allowed on Sundays.');
       setDate('');
       return;
     }
@@ -152,7 +152,7 @@ export default function GuardianCoaching() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!modalityId || !teacherId || !date || !startTime || !studioId) {
-      await showWarning('Preencha todos os campos obrigatórios.');
+      await showWarning('Please fill in all required fields.');
       return;
     }
     const validation = validateCoachingDateTime(date, startTime, duration);
@@ -161,7 +161,7 @@ export default function GuardianCoaching() {
       return;
     }
     if (!userId) {
-      await notify({ title: 'Erro', message: 'Utilizador não autenticado.', variant: 'error' });
+      await notify({ title: 'Error', message: 'User not authenticated.', variant: 'error' });
       return;
     }
 
@@ -179,8 +179,8 @@ export default function GuardianCoaching() {
         preco: pricing.total,
       });
       await notify({
-        title: 'Pedido enviado',
-        message: 'Pedido enviado com sucesso! Aguarde a validação da direção (máx. 48 h).',
+        title: 'Request Submitted',
+        message: 'Request submitted successfully! Please wait for validation by the administration (max. 48 h).',
         variant: 'success',
       });
       setModalityId('');
@@ -192,8 +192,8 @@ export default function GuardianCoaching() {
       setDuration('30');
     } catch (err) {
       await notify({
-        title: 'Erro',
-        message: `Erro ao enviar pedido: ${err.message}`,
+        title: 'Error',
+        message: `Error submitting request: ${err.message}`,
         variant: 'error',
       });
     } finally {
@@ -204,7 +204,7 @@ export default function GuardianCoaching() {
   if (loading) {
     return (
       <section className="section-view active">
-        <p style={{ color: '#64748b', padding: 24 }}>A carregar formulário…</p>
+        <p style={{ color: '#64748b', padding: 24 }}>Loading form…</p>
       </section>
     );
   }
@@ -212,15 +212,15 @@ export default function GuardianCoaching() {
   return (
     <section className="section-view active">
       <div className="card">
-        <h2>Requisitar Aula Privada (Coaching)</h2>
+        <h2>Request a Private Lesson (Coaching)</h2>
         <form onSubmit={handleSubmit}>
           <div className="coaching-layout">
             <div className="coaching-form-side">
               <div className="form-grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
                 <div className="form-group">
-                  <label>Modalidade</label>
+                  <label>Modality</label>
                   <select value={modalityId} onChange={(e) => setModalityId(e.target.value)} required>
-                    <option value="">Selecione a Modalidade...</option>
+                    <option value="">Select a Modality...</option>
                     {modalities.map((m) => (
                       <option key={m.idModalidade} value={m.idModalidade}>
                         {m.descricao}
@@ -232,7 +232,7 @@ export default function GuardianCoaching() {
                   <div className="form-group">
                     <label>Professor</label>
                     <select value={teacherId} onChange={(e) => setTeacherId(e.target.value)} required>
-                      <option value="">Selecione o Professor...</option>
+                      <option value="">Select a Professor...</option>
                       {teachers.map((t) => (
                         <option key={t.id} value={t.id}>
                           {t.name}
@@ -242,11 +242,11 @@ export default function GuardianCoaching() {
                   </div>
                 )}
                 <div className="form-group">
-                  <label>Dia</label>
+                  <label>Date</label>
                   <input type="date" className="form-control" min={today} value={date} onChange={(e) => handleDateChange(e.target.value)} required />
                 </div>
                 <div className="form-group">
-                  <label>Hora de Início</label>
+                  <label>Start Time</label>
                   <input
                     type="time"
                     className="form-control"
@@ -256,18 +256,18 @@ export default function GuardianCoaching() {
                   />
                 </div>
                 <div className="form-group">
-                  <label>Estúdio</label>
+                  <label>Studio</label>
                   <select value={studioId} onChange={(e) => setStudioId(e.target.value)} required>
-                    <option value="">Selecione o estúdio…</option>
+                    <option value="">Select a Studio…</option>
                     {studios.map((s) => (
                       <option key={s.idEstudio} value={s.idEstudio}>
-                        {s.nomeEstudio || `Estúdio ${s.idEstudio}`}
+                        {s.nomeEstudio || `Studio ${s.idEstudio}`}
                       </option>
                     ))}
                   </select>
                 </div>
                 <div className="form-group">
-                  <label>Formato</label>
+                  <label>Format</label>
                   <select value={format} onChange={(e) => setFormat(e.target.value)}>
                     {FORMAT_OPTIONS.map((o) => (
                       <option key={o.value} value={o.value}>{o.label}</option>
@@ -275,7 +275,7 @@ export default function GuardianCoaching() {
                   </select>
                 </div>
                 <div className="form-group">
-                  <label>Duração</label>
+                  <label>Duration</label>
                   <select value={duration} onChange={(e) => handleDurationChange(e.target.value)}>
                     {DURATION_OPTIONS.map((o) => (
                       <option key={o.value} value={o.value}>{o.label}</option>
@@ -285,19 +285,19 @@ export default function GuardianCoaching() {
               </div>
               <div className="info-box" style={{ marginTop: '1rem', borderLeftColor: 'var(--accent)' }}>
                 <small style={{ display: 'block', color: '#64748b' }}>
-                  A reserva será confirmada após validação do estúdio e do professor.
+                  The reservation will be confirmed after validation by the studio and the instructor.
                 </small>
               </div>
             </div>
             <div className="coaching-summary-side">
-              <span className="summary-title">Resumo da Reserva</span>
+              <span className="summary-title">Reservation Summary</span>
               <div className="summary-content">
-                <div className="summary-item"><span>Taxa Base</span><span>{pricing.baseRate.toFixed(2)} EUR</span></div>
-                <div className="summary-item"><span>Taxa Grupo</span><span>{pricing.duetExtra.toFixed(2)} EUR</span></div>
-                <div className="summary-item"><span>Taxa Tempo</span><span>{pricing.durationExtra.toFixed(2)} EUR</span></div>
+                <div className="summary-item"><span>Base Rate</span><span>{pricing.baseRate.toFixed(2)} EUR</span></div>
+                <div className="summary-item"><span>Group Rate</span><span>{pricing.duetExtra.toFixed(2)} EUR</span></div>
+                <div className="summary-item"><span>Duration Rate</span><span>{pricing.durationExtra.toFixed(2)} EUR</span></div>
               </div>
               <div className="premium-price-box">
-                <span className="label">Total Estimado</span>
+                <span className="label">Estimated Total</span>
                 <div className="value">{pricing.total.toFixed(2)} EUR</div>
               </div>
               <button type="submit" className="btn-primary" style={{ width: '100%', marginTop: '1.5rem' }} disabled={submitting}>

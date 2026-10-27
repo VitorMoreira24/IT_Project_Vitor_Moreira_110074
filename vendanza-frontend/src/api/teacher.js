@@ -11,7 +11,7 @@ export async function updatePrivateLessonState(id, estado) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ estado }),
   });
-  if (!response.ok) throw new Error('Erro ao atualizar o estado da aula');
+  if (!response.ok) throw new Error('Error while updating the lesson state');
   return response.json().catch(() => ({}));
 }
 

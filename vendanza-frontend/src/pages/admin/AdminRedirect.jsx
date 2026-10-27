@@ -11,7 +11,7 @@ export default function AdminRedirect() {
   return (
     <div className="loading-overlay-app">
       <div className="spinner-app" />
-      <p style={{ marginTop: 16, color: '#64748b' }}>A abrir o painel de administração...</p>
+      <p style={{ marginTop: 16, color: '#64748b' }}>Opening the administration panel...</p>
     </div>
   );
 }

@@ -31,12 +31,11 @@ export default function TeacherHome() {
                   textTransform: 'uppercase',
                 }}
               >
-                Bem-vindo(a) de volta
+                Welcome back
               </p>
               <h1 className="user-name">{profile.nome}</h1>
               <p>
-                Vamos organizar o seu dia. Aceda rapidamente às suas tarefas, horários e validações
-                pendentes.
+                Let's organize your day. Access your tasks, schedules, and pending validations quickly.
               </p>
             </div>
             <div className="welcome-illustration">📅</div>
@@ -44,7 +43,7 @@ export default function TeacherHome() {
 
           <div className="stats-2x2">
             <div className="stat-box">
-              <h4>Aulas Hoje</h4>
+              <h4>Lessons Today</h4>
               <div className="val val-cyan">
                 <b style={{ fontWeight: 'inherit' }}>{loading ? '0' : aulasHojeCount}</b>
                 <span>
@@ -54,23 +53,23 @@ export default function TeacherHome() {
               </div>
             </div>
             <div className="stat-box">
-              <h4>Pendentes</h4>
+              <h4>Pending</h4>
               <div className="val val-orange">
                 <b style={{ fontWeight: 'inherit' }}>{loading ? '0' : pendentes}</b>{' '}
-                <span>Validações</span>
+                <span>Validations</span>
               </div>
             </div>
             <div className="stat-box">
-              <h4>Ganhos Coaching</h4>
+              <h4>Coaching Earnings</h4>
               <div className="val val-green">
                 <b style={{ fontWeight: 'inherit' }}>{loading ? '0' : ganhosCoaching}</b>€{' '}
-                <span>/ Mês</span>
+                <span>/ Month</span>
               </div>
             </div>
             <div className="stat-box">
-              <h4>Turmas Reg.</h4>
+              <h4>Regular Classes</h4>
               <div className="val val-dark">
-                <b style={{ fontWeight: 'inherit' }}>{loading ? '0' : turmas}</b> <span>Ativas</span>
+                <b style={{ fontWeight: 'inherit' }}>{loading ? '0' : turmas}</b> <span>Active</span>
               </div>
             </div>
           </div>
@@ -91,22 +90,22 @@ export default function TeacherHome() {
               }}
             >
               <h3 style={{ margin: 0, color: '#1e293b', fontSize: '1.1rem', border: 'none', padding: 0 }}>
-                Próximas Aulas
+                Upcoming Lessons
               </h3>
               <Link
                 to="/professor/horario"
                 style={{ color: '#00bcd4', fontSize: '0.8rem', textDecoration: 'none', fontWeight: 700 }}
               >
-                Ver Todas
+                See All
               </Link>
             </div>
 
             {loading && (
-              <p style={{ fontSize: '0.85rem', color: '#64748b', padding: 10 }}>A carregar agenda...</p>
+              <p style={{ fontSize: '0.85rem', color: '#64748b', padding: 10 }}>Loading schedule...</p>
             )}
             {!loading && proximasAulas.length === 0 && (
               <p style={{ fontSize: '0.85rem', color: '#64748b', padding: 10 }}>
-                Sem aulas previstas para os próximos dias.
+                No classes scheduled for the upcoming days.
               </p>
             )}
             {proximasAulas.map((aula) => (

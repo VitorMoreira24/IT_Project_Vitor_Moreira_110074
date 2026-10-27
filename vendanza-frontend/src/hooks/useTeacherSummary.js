@@ -6,12 +6,12 @@ import { apiJson } from '../api/client';
 import { fetchTeacherPrivateLessons, verifyPastLessons } from '../api/teacher';
 
 const MAPA_DIAS = {
-  1: ['Segunda', 'Segunda-feira'],
-  2: ['Terça', 'Terça-feira'],
-  3: ['Quarta', 'Quarta-feira'],
-  4: ['Quinta', 'Quinta-feira'],
-  5: ['Sexta', 'Sexta-feira'],
-  6: ['Sábado', 'Sabado'],
+  1: ['Monday', 'Monday'],
+  2: ['Tuesday', 'Tuesday'],
+  3: ['Wednesday', 'Wednesday'],
+  4: ['Thursday', 'Thursday'],
+  5: ['Friday', 'Friday'],
+  6: ['Saturday', 'Saturday'],
 };
 
 function calcDuracaoMin(inicio, fim) {
@@ -166,7 +166,7 @@ export function useTeacherSummary() {
           loading: false,
         });
       } catch (e) {
-        console.error('Erro resumo professor:', e);
+        console.error('Teacher summary error:', e);
         if (!cancelled) setSummary((s) => ({ ...s, loading: false }));
       }
     })();
