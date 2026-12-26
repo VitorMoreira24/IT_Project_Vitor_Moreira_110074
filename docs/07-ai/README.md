@@ -4,8 +4,8 @@
 
 | File | What it documents | Concept |
 |---|---|---|
-| `ai-usage-log.docx` | Every AI use: tool, task, intent, outcome and human decision. | 31 GenAI and Agentic AI in the Workflow |
-| `reflection.docx` | Where AI helped, where it failed, and what stayed human. | 32 Evolving Engineer Role in the AI Era |
+| `ai-usage-log.docx` | Every AI use: tool, task, intent, outcome and human decision. | 32 GenAI and Agentic AI |
+| `reflection.docx` | Where AI helped, where it failed, and what stayed human. | 32 GenAI and Agentic AI |
 
 ## Quick log (also in ai-usage-log.docx)
 

@@ -8,14 +8,14 @@ Each folder has a README listing its documents. Documents are Word (.docx); READ
 
 | Folder | Content | Main concepts |
 |---|---|---|
-| [00-charter](00-charter/README.md) | Charter (4 files) | 01, 02, 03 |
-| [01-discovery](01-discovery/README.md) | Discovery (6 files) | 01, 29, 30 |
-| [02-specs](02-specs/README.md) | Specs (8 files) | 04, 13, 21 |
-| [03-plan](03-plan/README.md) | Plan (6 files) | 09, 14, 16, 23 |
-| [04-team](04-team/README.md) | Team (10 files) | 02, 11, 15–21 |
-| [05-engineering](05-engineering/README.md) | Engineering (7 files) | 25–27 |
-| [06-delivery](06-delivery/README.md) | Delivery (17 files) | 01, 09, 15 |
-| [07-ai](07-ai/README.md) | AI usage (2 files) | 31, 32 |
-| [08-retrospective](08-retrospective/README.md) | Retrospective (3 files) | 04, 02 |
+| [00-charter](00-charter/README.md) | Charter (4 files) | 01, 02, 03, 04 |
+| [01-discovery](01-discovery/README.md) | Discovery (6 files) | 01, 30 |
+| [02-specs](02-specs/README.md) | Specs (8 files) | 04, 31 |
+| [03-plan](03-plan/README.md) | Plan (6 files) | 11, 12, 14, 24 |
+| [04-team](04-team/README.md) | Team (10 files) | 02, 10, 16, 20, 23 |
+| [05-engineering](05-engineering/README.md) | Engineering (8 files) | 27, 28 |
+| [06-delivery](06-delivery/README.md) | Delivery (17 files) | 01, 10, 12 |
+| [07-ai](07-ai/README.md) | AI usage (2 files) | 32 |
+| [08-retrospective](08-retrospective/README.md) | Retrospective (3 files) | 04, 10 |
 
-Concepts 01–04 are written; 05–32 are provisional and on standby (see 00-charter/concept-selection.docx).
+28 of 32 concepts are written; 21, 25, 26 and 29 are on standby; the list follows the official worksheet of 15 Dec 2026 (see 00-charter/concept-selection.docx).

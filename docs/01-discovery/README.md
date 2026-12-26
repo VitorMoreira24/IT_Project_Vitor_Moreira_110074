@@ -7,6 +7,6 @@
 | `vision.docx` | Vision statement, problem, target users and value. | 01 Project vs Product |
 | `personas.docx` | Three representative users (fictional). |  |
 | `customer-journey-map.docx` | Guardian journey for a private coaching. |  |
-| `mvp.docx` | What the first release contains and why. | 30 Designing User Value |
-| `business-model-canvas.docx` | How the platform creates and captures value. | 29 Product Thinking |
+| `mvp.docx` | What the first release contains and why. | 30 Product Thinking |
+| `business-model-canvas.docx` | How the platform creates and captures value. | 30 Product Thinking |
 | `project-vs-product.docx` | Concept 01 applied to Vendanza. | 01 Project vs Product |
