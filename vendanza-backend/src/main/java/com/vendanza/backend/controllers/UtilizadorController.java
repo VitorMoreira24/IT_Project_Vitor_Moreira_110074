@@ -88,6 +88,32 @@ public class UtilizadorController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @PutMapping("/utilizador/{id}")
+    public ResponseEntity<?> atualizarUtilizador(@PathVariable Integer id, @RequestBody Map<String, Object> payload) {
+        Utilizador user = utilizadorRepository.findById(id).orElse(null);
+        if (user == null) {
+            return ResponseEntity.status(404).body("Utilizador não encontrado.");
+        }
+        try {
+            if (payload.get("nome") != null) user.setNome(payload.get("nome").toString());
+            if (payload.get("email") != null) user.setEmail(payload.get("email").toString());
+            if (payload.get("tipo") != null && !payload.get("tipo").toString().isBlank()) {
+                user.setTipo(Integer.valueOf(payload.get("tipo").toString()));
+            }
+            if (payload.get("isactive") != null) {
+                user.setIsactive(Short.valueOf(payload.get("isactive").toString()));
+            }
+            Object pass = payload.get("password");
+            if (pass != null && !pass.toString().isBlank()) {
+                user.setPassword(org.mindrot.jbcrypt.BCrypt.hashpw(pass.toString(), org.mindrot.jbcrypt.BCrypt.gensalt()));
+            }
+            utilizadorRepository.save(user);
+            return ResponseEntity.ok(user);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Dados inválidos: " + e.getMessage());
+        }
+    }
+
     @DeleteMapping("/utilizador/{id}")
     public ResponseEntity<?> eliminar(@PathVariable Integer id) {
         try {
@@ -120,21 +146,21 @@ public class UtilizadorController {
 
     // --- NOVOS ENDPOINTS PARA O DASHBOARD ---
 
-    @GetMapping("/aluno/{id}")
+    @GetMapping({"/aluno/{id}", "/alunos/{id}"})
     public ResponseEntity<?> buscarAlunoPorId(@PathVariable Integer id) {
         return alunoRepository.findById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @GetMapping("/docente/{id}")
+    @GetMapping({"/docente/{id}", "/docentes/{id}"})
     public ResponseEntity<?> buscarDocentePorId(@PathVariable Integer id) {
         return docenteRepository.findById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @GetMapping("/direcao/{id}")
+    @GetMapping({"/direcao/{id}", "/direcao2/{id}"})
     public ResponseEntity<?> buscarDirecaoPorId(@PathVariable Integer id) {
         return direcaoRepository.findById(id)
                 .map(ResponseEntity::ok)

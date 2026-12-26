@@ -1230,7 +1230,7 @@ async function carregarEncarregados() {
 async function editarEncarregado(id) {
     try {
         // 1. Procurar os dados do ALUNO
-        const responseAluno = await fetchComToken(`${API_URL}/alunos/${id}`);
+        const responseAluno = await fetchComToken(`${API_URL}/aluno/${id}`);
         if (!responseAluno.ok) throw new Error("Erro ao procurar dados do aluno");
         const dataAluno = await responseAluno.json();
 
@@ -1321,7 +1321,7 @@ async function eliminarEncarregado(id) {
     if (!confirm("Aviso: Eliminar o encarregado. Continuar?")) return;
     
     // Chamamos o endpoint de delete do utilizador (o CASCADE trata o resto)
-    const response = await fetchComToken(`${API_URL}/utilizadores/utilizador/${id}`, {
+    const response = await fetchComToken(`${API_URL}/utilizador/${id}`, {
         method: "DELETE"
     });
 
@@ -1379,7 +1379,7 @@ async function carregarDocentes() {
 async function editarDocente(id) {
     try {
         // Fetch dos dados específicos do Docente
-        const respDocente = await fetchComToken(`${API_URL}/docentes/${id}`); // Ajusta a rota se necessário
+        const respDocente = await fetchComToken(`${API_URL}/docente/${id}`); // Ajusta a rota se necessário
         const dataDocente = await respDocente.json();
 
         // Fetch dos dados do Utilizador (Email/Ativo)
@@ -1490,7 +1490,7 @@ async function carregarDirecao() {
 
 async function editarDirecao(id) {
     try {
-        const respDirecao = await fetchComToken(`${API_URL}/direcao2/${id}`);
+        const respDirecao = await fetchComToken(`${API_URL}/direcao/${id}`);
         const dataDir = await respDirecao.json();
 
         const respUser = await fetchComToken(`${API_URL}/utilizador/${id}`);
